@@ -1,12 +1,103 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}BelgianProd{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .account-links { color: red; font-size: 0.85em; }
+</style>
+{% endblock %}
 
 {% block body %}
-    <article class="panel">
-        <header>
-            <h2>MoviesProd</h2>
-        </header>
-        <p>Bienvenue sur le catalogue de films.</p>
-    </article>
+	
+
+						<!-- Me -->
+                        <article id="home" class="panel intro">
+                            <header>
+                                
+                                <h1>Belgian Prod</h1>
+                                <p>Films et acteurs</p>
+                                {% if app.user %}
+                                    <p class="account-links">
+                                        {% if is_granted('ROLE_ADMIN') %}
+                                            <a href="{{ path('app_admin') }}">Administration</a>
+                                        {% endif %}
+                                        <a href="{{ path('app_logout') }}">Se déconnecter</a>    
+                                    </p>
+                                {% endif %}
+                                
+                            </header>
+                            <a href="#films" class="jumplink pic">
+                                <span class="arrow icon solid fa-chevron-right"><span>Voir nos films</span></span>
+                                <img src="{{ asset('images/me.jpg') }}" alt="" />
+                            </a>
+                        </article>
+
+						<!-- Films -->
+                        <article id="films" class="panel">
+                            <header>
+                                <h2>Nos films</h2>
+                            </header>
+                            <p>
+                                Découvrez notre catalogue de films
+                            </p>
+                           {#  <section>
+                                <div class="row">
+                                    {% for film in films %}
+                                        <div class="col-4 col-6-medium col-12-small">
+                                            <a href="{{ path('app_film_show', {'id': film.id }) }}" class="image fit"><img src="{{ asset('/images/films/' ~ film.poster) }}" alt="{{ film.titre }}"></a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </section>
+                        </article>
+ #}
+                        <!-- Acteurs & actrices -->
+                        <article id="actors" class="panel">
+                            <header>
+                                <h2>Nos Acteurs et actrices</h2>
+                            </header>
+                            <p>
+                               Découvrez nos talents.
+                            </p>
+                           {#  <section>
+                                <div class="row">
+                                    {% for actor in actors %}
+                                        <div class="col-4 col-6-medium col-12-small">
+                                            <a href="{{ path('app_actor_show', {'id': actor.id}) }}" class="image fit"><img src="{{ asset('/images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname}} {{ actor.lastname }}"></a>
+                                        </div>
+                                    {% endfor %}
+                                </div>    
+                            </section> #}
+                        </article>
+
+						<!-- Contact -->
+							<article id="contact" class="panel">
+								<header>
+									<h2>Contact Me</h2>
+								</header>
+								<form action="#" method="post">
+									<div>
+										<div class="row">
+											<div class="col-6 col-12-medium">
+												<input type="text" name="name" placeholder="Name" />
+											</div>
+											<div class="col-6 col-12-medium">
+												<input type="text" name="email" placeholder="Email" />
+											</div>
+											<div class="col-12">
+												<input type="text" name="subject" placeholder="Subject" />
+											</div>
+											<div class="col-12">
+												<textarea name="message" placeholder="Message" rows="6"></textarea>
+											</div>
+											<div class="col-12">
+												<input type="submit" value="Send Message" />
+											</div>
+										</div>
+									</div>
+								</form>
+							</article>
+
+
 {% endblock %}
