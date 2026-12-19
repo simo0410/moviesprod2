@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les films{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .account-links {
+            color: red;
+            font-size: 0.85em;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+   
+    <article class="panel">
+        <header>                   
+            <h2>Nos Films</h2>
+        </header>  
+        
+        <div class="row">  
+            {% for film in films %}
+                <div class="col-6 col-12-small">
+                    <div class="film-card">
+                        <div "film-poster">
+                            
+                            {% if film.poster %}
+                            
+                                <img src="{{ asset('images/movies/' ~ film.poster) }}" alt="{{ film.titre }}" width="150">
+                            
+                            {% else %}
+                                Pas d'affiche !
+                            {% endif %}
+                        </div>
+                        <div class="film-info">
+                            <h3>Titre: {{ film.titre }}</h3>
+                            <p>Année: {{ film.annee }}</p>
+                        </div>
+                    </div>          
+                </div>
+            {% else %}
+                <p>Aucun film</p>
+            {% endfor %}
+        </div>
+        
+    </article>
+{% endblock %}

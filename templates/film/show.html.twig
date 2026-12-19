@@ -1,0 +1,70 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ film.titre }}{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>{{ film.titre }}</h2>
+        </header>
+        
+        <div class="film-card">
+            <div class="film-poster">
+                {% if film.poster %}
+                    <img src="{{ asset('images/movies/' ~ film.poster) }}" alt="{{ film.titre }}" width="150">
+                {% else %}
+                    Aucune affiche
+                {% endif %} 
+            </div>
+            <div class="film-info">
+                <p><strong>Année :</strong> {{ film.annee }}</p>
+                <p><strong>Catégorie :</strong>{{ film.category.name }}</p>
+                <p><strong>Réalisateur :</strong>
+                    {% if film.director %}
+                        {{ film.director.firstname }} {{ film.director.lastname }}  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
+                    {% else %}
+                        Réalisateur inconnu !
+                    {% endif %}
+                </p>
+
+                <p><strong>Description :</strong> 
+                    {% if film.description %}
+                        {{ film.description }}
+                    {% else %}
+                        Pas de description !
+                    {% endif %} 
+                </p>
+            </div>
+        </div>
+
+        <h3>Acteurs</h3>
+        <div class="actors">
+
+            {% for actor in film.actors %}
+                <div class="actor">
+                    {% if actor.picture %}
+                        <img src="{{ asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }}" width="80">
+                    {% else %}
+                        <span>Aucune photo pour cet acteur !</span>
+                    {% endif %} 
+                    <p>{{ actor.firstname }} {{ actor.lastname }}</p>
+                </div>
+            {% else %}
+                Aucun acteur
+            {% endfor %}
+        </div>
+
+        <h3>Critiques</h3>
+        {% for review in film.reviews %}
+            <p>
+                <strong>{{ review.author }}</strong> - {{ review.rating }}/5
+                - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
+                {{ review.content }}
+            </p>
+        {% else %}
+            <p>Aucune critique pour ce film !</p>
+        {% endfor %}
+                     
+        <a href="{{ path('app_film_index') }}">Retour à la liste</a>
+    </article>
+{% endblock %}

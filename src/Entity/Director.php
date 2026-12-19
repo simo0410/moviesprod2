@@ -93,6 +93,10 @@ class Director
         return $this;
     }
 
+    public function __toString(): string {
+        return "{$this->firstname}{$this->lastname}";
+    }
+
     /**
      * @return Collection<int, Film>
      */

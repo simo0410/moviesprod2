@@ -1,0 +1,87 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Film{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>{{ film.titre }}</h2>
+        </header>
+        
+        <table class="film-table">
+            <tbody>
+                <tr>
+                    <td rowspan="5">
+                        <img src="{{ asset('images/movies/' ~ film.poster) }}" alt="{{ film.titre }}" width="150">
+                    </td>
+                    <th>Id</th>
+                    <td>{{ film.id }}</td>
+                </tr>
+                <tr>
+                    <th>Titre</th>
+                    <td>{{ film.titre }}</td>
+                </tr>
+                <tr>
+                    <th>Année</th>
+                    <td>{{ film.annee }}</td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    {% if film.description %}
+                        <td>{{ film.description }}</td>
+                    {% else %}
+                        Pas de description !
+                    {% endif %}
+                </tr>
+                <tr>
+                    <th>Actors</th>
+                    <td>
+                        <div class="actors">
+
+                            {% for actor in film.actors %}
+                                <div class="actor">
+                                    {% if actor.picture %}
+                                        <img src="{{ asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }}" width="80">
+                                    {% else %}
+                                        <span>Aucune photo pour cet acteur !</span>
+                                    {% endif %} 
+                                    <p>{{ actor.firstname }} {{ actor.lastname }}</p>
+                                </div>
+                            {% else %}
+                                Aucun acteur
+                            {% endfor %}
+                        </div>
+                    </td> 
+                </tr>
+                <tr>
+                    <th>Réalisateur</th>
+                    {% if film.director %}
+                        <td>{{ film.director.firstname }} {{ film.director.lastname }}</td>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
+                    {% else %}
+                        Réalisateur inconnu !
+                    {% endif %}  
+                </tr>
+                <tr>
+                    <th>category</th>
+                    <td>{{ film.category.name }}</td>
+                </tr>
+                <tr>
+                   
+            
+            </tbody>
+        </table>
+        <h3>Critiques</h3>
+                    
+        {% for review in film.reviews %}
+            <p>
+                <strong>{{ review.author }}</strong> - {{ review.rating }}/5
+                - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
+                {{ review.content }}
+            </p>
+        {% else %}
+            <p>Aucune critique pour ce film !</p>
+        {% endfor %}
+                     
+        <a href="{{ path('app_film_index') }}">Retour à la liste</a>
+    </article>
+{% endblock %}

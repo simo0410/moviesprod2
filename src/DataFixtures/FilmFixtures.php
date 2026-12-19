@@ -153,7 +153,7 @@ class FilmFixtures extends Fixture implements DependentFixtureInterface
                     "firstname" => "Francis",
                     "lastname" => "Ford",
                 ],
-                "poster" => "Parrain.jpg",
+                "poster" => "le_Parrain.jpg",
             ],
 
         ];
