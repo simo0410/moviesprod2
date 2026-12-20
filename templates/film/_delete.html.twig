@@ -1,0 +1,8 @@
+<form
+        method="post"
+        action="{{ path('app_film_delete', {id: film.id}) }}"
+        onSubmit="return confirm('Supprimer ce film ?');"
+    >
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ film.id) }}">
+        <button type="submit">Supprimer</button>
+    </form> 

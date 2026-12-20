@@ -2,15 +2,6 @@
 
 {% block title %}Les films{% endblock %}
 
-{% block stylesheets %}
-    <style>
-        .account-links {
-            color: red;
-            font-size: 0.85em;
-        }
-    </style>
-{% endblock %}
-
 {% block body %}
    
     <article class="panel">
@@ -21,27 +12,31 @@
         <div class="row">  
             {% for film in films %}
                 <div class="col-6 col-12-small">
-                    <div class="film-card">
-                        <div "film-poster">
+                    <a href="{{ path('app_film_show', {id: film.id}) }}" class="film-card-link">
+                        <div class="film-card">
+                            <div class="film-poster">
                             
-                            {% if film.poster %}
+                                {% if film.poster %}
                             
-                                <img src="{{ asset('images/movies/' ~ film.poster) }}" alt="{{ film.titre }}" width="150">
+                                    <img src="{{ asset('images/movies/' ~ film.poster) }}" alt="{{ film.titre }}" width="150">
                             
-                            {% else %}
-                                Pas d'affiche !
-                            {% endif %}
-                        </div>
-                        <div class="film-info">
-                            <h3>Titre: {{ film.titre }}</h3>
-                            <p>Année: {{ film.annee }}</p>
-                        </div>
-                    </div>          
+                                {% else %}
+                                    Pas d'affiche !
+                                {% endif %}
+                            </div>
+                            <div class="film-info">
+                                {# <h3>Titre: <a href="{{ path('app_film_show', {id: film.id}) }}">{{ film.titre }}</a></h3> #}
+                                <h3>{{ film.titre }}</h3>
+                                <p>Année: {{ film.annee }}</p>
+                            </div>
+                        </div> 
+                    </a>         
                 </div>
             {% else %}
                 <p>Aucun film</p>
             {% endfor %}
         </div>
-        
+        <a href="{{ path('app_film_new') }}">Ajouter un film</a>
     </article>
+    
 {% endblock %}

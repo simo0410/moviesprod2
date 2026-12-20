@@ -1,0 +1,15 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ajouter un film{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>Ajouter un film</h2>
+        </header>
+
+        {{ include('film/_form.html.twig') }}
+
+        <a href="{{ path('app_film_index') }}">Retour à la liste</a>
+    </article>
+{% endblock %}

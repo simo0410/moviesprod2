@@ -64,7 +64,9 @@
         {% else %}
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
-                     
+
+         {{ include('film/_delete.html.twig') }}  
+         <a href="{{ path('app_film_edit', {id: film.id}) }}">Modifier</a>            
         <a href="{{ path('app_film_index') }}">Retour à la liste</a>
     </article>
 {% endblock %}

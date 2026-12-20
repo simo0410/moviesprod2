@@ -1,0 +1,13 @@
+{{ form_start(form) }}
+
+    {{ form_row(form.titre) }}
+    {{ form_row(form.annee) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.poster) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.director) }}
+    {{ form_row(form.actors) }} 
+    
+    <button type="submit">{{ button_label|default('Ajouter') }}</button>
+
+{{ form_end(form) }}    

@@ -1,0 +1,15 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Modifier {{ film.titre }}{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>Modifier {{ film.titre }}</h2>
+        </header>
+
+        {{ include('film/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+        <a href="{{ path('app_film_index') }}">Retour à la liste</a>
+    </article>
+{% endblock %}
