@@ -28,11 +28,11 @@
                         <td>{{ actor.lastname }}</td>
                         <td>{{ actor.birthDate ? actor.birthDate|date('d/m/Y') : '' }}</td>
                         <td>{{ actor.gender }}</td>
-                        <td><img src="{{asset('images/actors/' ~ actor.picture) }}" width="150"</td>
-                        <td>
-                            <a href="{{ path('app_actor_show', {'id': actor.id}) }}">show</a>
-                            <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
-                        </td>
+                        <td><img src="{{ asset('images/actors/' ~ actor.picture) }}" width="150"</td>
+                            <td>
+                                <a href="{{ path('app_actor_show', {'id': actor.id}) }}">show</a>
+                                <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+                            </td>
                     </tr>
                 {% else %}
                     <tr>
@@ -41,8 +41,12 @@
                 {% endfor %}
             </tbody>
         </table>
-        
-        <a href="{{ path('app_actor_new') }}">Create new</a>
+
+        {% if app.user %}
+            <a href="{{ path('app_actor_new') }}">Create new</a>
+        {% endif %}
+
         <a href="{{ path('app_film_index') }}">Liste des films</a>
+        
     </article>
 {% endblock %}

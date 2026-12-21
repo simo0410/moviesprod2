@@ -2,16 +2,23 @@
 
 <!-- Nav -->
 <nav id="nav">
-	<a href="{{ path('app_home') }}#home" class="icon solid fa-home"><span>Home</span></a>
-	<a href="{{ path('app_film_index') }}#films" class="icon solid fa-film"><span>Films</span></a>
-	<a href="{{ path('app_actor_index') }}#actors" class="icon solid fa-user"><span>Acteurs</span></a>
-	<a href="{{ path('app_category_index') }}#categories" class="icon solid fa-folder"><span>Catégories</span></a>
-	<a href="{{ path('app_home') }}#contact" class="icon solid fa-envelope"><span>Contact</span></a>
-	 <a href="https://twitter.com/ajlkn" class="icon brands fa-twitter"><span>Twitter</span></a> 
+    <a href="{{ path('app_home') }}#home" class="icon solid fa-home"><span>Home</span></a>
+    <a href="{{ path('app_film_index') }}#films" class="icon solid fa-film"><span>Films</span></a>
+    <a href="{{ path('app_actor_index') }}#actors" class="icon solid fa-user"><span>Acteurs</span></a>
+    <a href="{{ path('app_category_index') }}#categories" class="icon solid fa-folder"><span>Catégories</span></a>
+    <a href="{{ path('app_home') }}#contact" class="icon solid fa-envelope"><span>Contact</span></a> 
+    <a href="https://twitter.com/ajlkn" class="icon brands fa-twitter"><span>Twitter</span></a> 
 
-	{# {% if is_granted('ROLE_ADMIN') %}
+    {% if app.user %}
+        <a href="{{ path('app_logout') }}" class="icon solid fa-sign-out-alt"><span>Logout</span></a>
+    {% else %}
+            <a href="{{ path('app_login') }}" class="icon solid fa-sign-in-alt"><span>Login</span></a>
+    {% endif %}
+     
+
+    {# {% if is_granted('ROLE_ADMIN') %}
 		<a href="{{ path('app_admin') }}" class="icon solid fa-folder"><span>Admin</span></a> #}
-	{# {% if app.user %}
+    {# {% if app.user %}
 		<a href="{{ path('app_logout') }}" class="icon solid fa-sign-out-alt"><span>Logout</span></a>
 	{% else %}
 		<a href="{{ path('app_login') }}" class="icon solid fa-sign-in-alt"><span>Login</span></a>		

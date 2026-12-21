@@ -40,7 +40,11 @@
             </tbody>
         </table>
         
-        <a href="{{ path('app_review_new') }}">Create new</a>
+        {% if app.user %}
+            <a href="{{ path('app_review_new') }}">Create new</a>
+        {% endif %}
+
         <a href="{{ path('app_film_index') }}">Liste des films</a>
+
     </article>
 {% endblock %}

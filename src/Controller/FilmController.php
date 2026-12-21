@@ -6,11 +6,11 @@ use App\Entity\Film;
 use App\Form\FilmType;
 use App\Repository\FilmRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Dom\Entity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/film')]
 final class FilmController extends AbstractController
@@ -34,6 +34,7 @@ final class FilmController extends AbstractController
     }
 
     //Méthode Formulaire create
+    #[IsGranted('ROLE_USER')]  //Seul un utilisateur connecté peut ajouter
     #[Route('/new', name: 'app_film_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
@@ -56,6 +57,7 @@ final class FilmController extends AbstractController
     }
 
     //Méthode edit
+    #[IsGranted('ROLE_USER')]
     #[Route('/{id}/edit', name: 'app_film_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(int $id, Request $request, EntityManagerInterface $em): Response
     {
@@ -86,6 +88,7 @@ final class FilmController extends AbstractController
     }
 
     //méthode delete
+    #[IsGranted('ROLE_USER')]
     #[Route('/{id}/delete', name: 'app_film_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(int $id, Request $request, EntityManagerInterface $em): Response
     {

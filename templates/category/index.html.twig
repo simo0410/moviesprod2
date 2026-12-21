@@ -8,7 +8,7 @@
             <h3>Category index</h3>
         </header>
 
-        <table class="data-table" >
+        <table class="data-table">
             <thead>
                 <tr>
                     <th>Id</th>
@@ -34,6 +34,14 @@
             </tbody>
         </table>
 
-        <a href="{{ path('app_category_new') }}">Create new</a>
+        {% if app.user %}
+            <a href="{{ path('app_category_new') }}">Create new</a>
+        {% endif %}
+
+        {% if app.user %}
+            <a href="{{ path('app_film_index')}}">Liste des films</a>
+        {% endif %}
+        
+
     </article>
 {% endblock %}

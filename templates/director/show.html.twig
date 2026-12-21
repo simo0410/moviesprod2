@@ -34,9 +34,14 @@
         </table>
 
         <a href="{{ path('app_director_index') }}">back to list</a>
+        
+        {% if app.user %}
+            <a href="{{ path('app_director_edit', {'id': director.id}) }}">edit</a>
+        {% endif %}
 
-        <a href="{{ path('app_director_edit', {'id': director.id}) }}">edit</a>
+        {% if app.user %}
+            {{ include('director/_delete_form.html.twig') }}
+        {% endif %}
 
-        {{ include('director/_delete_form.html.twig') }}
     </article>
 {% endblock %}

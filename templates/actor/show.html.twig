@@ -32,16 +32,21 @@
                 </tr>
                 <tr>
                     <th>Picture</th>
-                    <td><img src="{{asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }} {{ actor.lastname }}" width="150"></td>
+                    <td><img src="{{ asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }} {{ actor.lastname }}" width="150"></td>
                 </tr>
             </tbody>
         </table>
 
         <a href="{{ path('app_actor_index') }}">Liste des acteurs</a>
         <a href="{{ path('app_film_index') }}">Liste des films</a>
+        
+        {% if app.user %}
+            <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+        {% endif %}
+        
+        {% if app.user %}
+            {{ include('actor/_delete_form.html.twig') }}
+        {% endif %}
 
-        <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
-
-        {{ include('actor/_delete_form.html.twig') }}
     </article>
 {% endblock %}

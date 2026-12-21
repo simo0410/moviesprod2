@@ -36,7 +36,11 @@
                 <p>Aucun film</p>
             {% endfor %}
         </div>
-        <a href="{{ path('app_film_new') }}">Ajouter un film</a>
+
+        {% if app.user %}
+            <a href="{{ path('app_film_new') }}">Ajouter un film</a>
+        {% endif %}
+        
     </article>
     
 {% endblock %}

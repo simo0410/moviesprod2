@@ -35,8 +35,13 @@
 
         <a href="{{ path('app_review_index') }}">back to list</a>
 
-        <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
+        {% if app.user %}
+            <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
+        {% endif %}
 
-        {{ include('review/_delete_form.html.twig') }}
+        {% if app.user %}
+            {{ include('review/_delete_form.html.twig') }}
+        {% endif %}
+        
     </article>
 {% endblock %}

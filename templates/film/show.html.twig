@@ -18,10 +18,10 @@
             </div>
             <div class="film-info">
                 <p><strong>Année :</strong> {{ film.annee }}</p>
-                <p><strong>Catégorie :</strong>{{ film.category.name }}</p>
+                <p><strong>Catégorie :</strong><a href="{{ path('app_category_index')}}">{{ film.category.name }}</a></p>
                 <p><strong>Réalisateur :</strong>
                     {% if film.director %}
-                    <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
+                        <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
                           
                     {% else %}
                         Réalisateur inconnu !
@@ -48,7 +48,7 @@
                     {% else %}
                         <span>Aucune photo pour cet acteur !</span>
                     {% endif %} 
-                    <p><a href="{{path('app_actor_show', {id: actor.id}) }}">{{ actor.firstname }} {{ actor.lastname }}</a></p>
+                    <p><a href="{{ path('app_actor_show', {id: actor.id}) }}">{{ actor.firstname }} {{ actor.lastname }}</a></p>
                 </div>
             {% else %}
                 Aucun acteur
@@ -66,8 +66,15 @@
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
 
-         {{ include('film/_delete.html.twig') }}  
-         <a href="{{ path('app_film_edit', {id: film.id}) }}">Modifier</a>            
+        {% if app.user %}
+            {{ include('film/_delete.html.twig') }}  
+        {% endif %}
+
+        {% if app.user %}
+            <a href="{{ path('app_film_edit', {id: film.id}) }}">Modifier</a>  
+        {% endif %}  
+
         <a href="{{ path('app_film_index') }}">Retour à la liste</a>
+
     </article>
 {% endblock %}
