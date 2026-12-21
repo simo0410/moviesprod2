@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Review{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Edit Review</h3>
+        </header>
+
+
+        {{ include('review/_form.html.twig', {'button_label': 'Update'}) }}
+
+        <a href="{{ path('app_review_index') }}">back to list</a>
+
+        {{ include('review/_delete_form.html.twig') }}
+    </article>
+{% endblock %}

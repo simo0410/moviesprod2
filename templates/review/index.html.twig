@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les critiques{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Les critiques</h3>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Author</th>
+                    <th>Content</th>
+                    <th>Rating</th>
+                    <th>CreatedAt</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                    <tr>
+                        <td>{{ review.id }}</td>
+                        <td>{{ review.author }}</td>
+                        <td>{{ review.content }}</td>
+                        <td>{{ review.rating }}</td>
+                        <td>{{ review.createdAt ? review.createdAt|date('d-m-Y H:i:s') : '' }}</td>
+                        <td>
+                            <a href="{{ path('app_review_show', {'id': review.id}) }}">show</a>
+                            <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <a href="{{ path('app_review_new') }}">Create new</a>
+        <a href="{{ path('app_film_index') }}">Liste des films</a>
+    </article>
+{% endblock %}

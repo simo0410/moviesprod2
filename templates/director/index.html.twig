@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les réalisateurs{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Les réalisateurs</h3>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Firstname</th>
+                    <th>Lastname</th>
+                    <th>BirthDate</th>
+                    <th>Nationality</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for director in directors %}
+                    <tr>
+                        <td>{{ director.id }}</td>
+                        <td>{{ director.firstname }}</td>
+                        <td>{{ director.lastname }}</td>
+                        <td>{{ director.birthDate ? director.birthDate|date('d/m/Y') : '' }}</td>
+                        <td>{{ director.nationality }}</td>
+                        <td>
+                            <a href="{{ path('app_director_show', {'id': director.id}) }}">show</a>
+                            <a href="{{ path('app_director_edit', {'id': director.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_director_new') }}">Create new</a>
+        <a href="{{ path('app_film_index') }}">Liste de films</a>
+    </article>
+{% endblock %}

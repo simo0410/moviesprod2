@@ -21,7 +21,8 @@
                 <p><strong>Catégorie :</strong>{{ film.category.name }}</p>
                 <p><strong>Réalisateur :</strong>
                     {% if film.director %}
-                        {{ film.director.firstname }} {{ film.director.lastname }}  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
+                    <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
+                          
                     {% else %}
                         Réalisateur inconnu !
                     {% endif %}
@@ -47,7 +48,7 @@
                     {% else %}
                         <span>Aucune photo pour cet acteur !</span>
                     {% endif %} 
-                    <p>{{ actor.firstname }} {{ actor.lastname }}</p>
+                    <p><a href="{{path('app_actor_show', {id: actor.id}) }}">{{ actor.firstname }} {{ actor.lastname }}</a></p>
                 </div>
             {% else %}
                 Aucun acteur
@@ -57,7 +58,7 @@
         <h3>Critiques</h3>
         {% for review in film.reviews %}
             <p>
-                <strong>{{ review.author }}</strong> - {{ review.rating }}/5
+                <strong><a href="{{ path('app_review_show', {id: review.id}) }}">{{ review.author }}</a></strong> - {{ review.rating }}/5
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
                 {{ review.content }}
             </p>

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Review{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Create new Review</h3>
+        </header>
+
+        {{ include('review/_form.html.twig') }}
+
+        <a href="{{ path('app_review_index') }}">Back to list</a>
+    </article>
+{% endblock %}

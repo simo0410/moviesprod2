@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des acteurs{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Liste des acteurs</h3>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Firstname</th>
+                    <th>Lastname</th>
+                    <th>BirthDate</th>
+                    <th>Gender</th>
+                    <th>Picture</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for actor in actors %}
+                    <tr>
+                        <td>{{ actor.id }}</td>
+                        <td>{{ actor.firstname }}</td>
+                        <td>{{ actor.lastname }}</td>
+                        <td>{{ actor.birthDate ? actor.birthDate|date('d/m/Y') : '' }}</td>
+                        <td>{{ actor.gender }}</td>
+                        <td><img src="{{asset('images/actors/' ~ actor.picture) }}" width="150"</td>
+                        <td>
+                            <a href="{{ path('app_actor_show', {'id': actor.id}) }}">show</a>
+                            <a href="{{ path('app_actor_edit', {'id': actor.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <a href="{{ path('app_actor_new') }}">Create new</a>
+        <a href="{{ path('app_film_index') }}">Liste des films</a>
+    </article>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Category{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Create new Category</h3>
+        </header>
+
+        {{ include('category/_form.html.twig') }}
+
+        <a href="{{ path('app_category_index') }}">back to list</a>
+    </article>
+{% endblock %}
