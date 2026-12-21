@@ -7,9 +7,13 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: ActorRepository::class)]
 #[ORM\Table(name:"actors")]
+#[UniqueEntity(fields: ['firstname', 'lastname'], message: 'Cet acteur existe déjà !')]
 class Actor
 {
     #[ORM\Id]
@@ -18,15 +22,23 @@ class Actor
     private ?int $id = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire !')]
+    #[Assert\Length(max:60, maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères !' )]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire !')]
+    #[Assert\Length(max:60, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères !' )]
     private ?string $lastname = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotNull(message: 'la date de naissance est obligatoire !')]
+    #[Assert\LessThan('today', message: 'La date de naissance doit être dans le passé !')]
     private ?\DateTime $birthDate = null;
 
     #[ORM\Column(length: 1)]
+    #[Assert\NotBlank(message: 'Choisis un genre !')]
+    #[Assert\Choice(choices: ['h', 'f'], message:'genre invalide !')]
     private ?string $gender = null;
 
     #[ORM\Column(length: 255, nullable: true)]

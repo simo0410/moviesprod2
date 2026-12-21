@@ -71,7 +71,7 @@ class ActorFixtures extends Fixture
             [
                 "firstname" => "Robert",
                 "lastname" => "De Niro",
-                "birthdate" => "17/0/1943",
+                "birthdate" => "17/08/1943",
                 "gender" => "h",
                 "picture" => "robert_deniro.jpg",
             ],

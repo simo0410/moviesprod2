@@ -5,11 +5,15 @@ namespace App\Entity;
 use App\Repository\DirectorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+
 #[ORM\Entity(repositoryClass: DirectorRepository::class)]
 #[ORM\Table(name:'directors')]
+#[UniqueEntity(fields: ['firstname', 'lastname'], message: 'Ce réalisateur existe déjà !')]
 class Director
 {
     #[ORM\Id]
@@ -18,15 +22,23 @@ class Director
     private ?int $id = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire !')]
+    #[Assert\Length(max: 60, maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères !')]
     private ?string $firstname = null;
-
+    
+    #[Assert\NotBlank(message: 'Le nom est obligatoire !')]
+    #[Assert\Length(max: 60, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères !')]
     #[ORM\Column(length: 60)]
     private ?string $lastname = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotNull(message: 'La date de naissance est obligatoire !')]
+    #[Assert\LessThan('today', message: 'La date de naissance doit être dans le passé !')]
     private ?\DateTime $birthDate = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'La nationalité est obligatoire !')]
+    #[Assert\Length(max: 255, maxMessage: 'La nationalité ne peut pas dépasser {{ limit }} caractères !')]
     private ?string $nationality = null;
 
     /**
@@ -74,7 +86,7 @@ class Director
         return $this->birthDate;
     }
 
-    public function setBirthDate(\DateTime $birthDate): static
+    public function setBirthDate(?\DateTime $birthDate): static
     {
         $this->birthDate = $birthDate;
 
@@ -94,7 +106,7 @@ class Director
     }
 
     public function __toString(): string {
-        return "{$this->firstname}{$this->lastname}";
+        return "{$this->firstname} {$this->lastname}";
     }
 
     /**

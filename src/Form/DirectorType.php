@@ -13,7 +13,7 @@ class DirectorType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('firstname', null, ['label' => 'prénom', 'empty_data' => ''])
+            ->add('firstname', null, ['label' => 'Prénom', 'empty_data' => ''])
             ->add('lastname', null, ['label' => 'Nom', 'empty_data' => ''])
             ->add('birthDate', DateType::class, ['label' => 'Date de naissance', 'widget' => 'single_text'])
             ->add('nationality', null, ['label' => 'Nationalité', 'empty_data' => ''])
