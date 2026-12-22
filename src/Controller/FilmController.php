@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Film;
 use App\Form\FilmType;
+use App\Repository\CategoryRepository;
 use App\Repository\FilmRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,10 +18,33 @@ final class FilmController extends AbstractController
 {
     //Méthode index
     #[Route('', name: 'app_film_index', methods: ['GET'])]
-    public function index(FilmRepository $filmRepository): Response
+    public function index(Request $request, FilmRepository $filmRepository, CategoryRepository $categoryRepository): Response
     {
-        return $this->render('film/index.html.twig', [
-            'films' => $filmRepository->findAll(),
+        /* //Lit ?q=... l'URL; '' si absent. trim() enlève les espaces autour
+        $q = trim($request->query->getString('q'));
+
+        //Texte saisi -> recherche ; sinon -> tous les films
+        if($q !== '') {
+            $films = $filmRepository->searchByTitre($q);
+        }else{
+            $films = $filmRepository->findAll();
+            //$film = $filmRepository->searchByPeriode(1990, 1999);
+        } */
+
+            $q = trim($request->query->getString('q'));
+            $min = (int) $request->query->getString('annee_min'); 
+            $max = (int) $request->query->getString('annee_max');
+            $categoryId = (int) $request->query->getString('category');
+
+            $films = $filmRepository->search($q, $min, $max, $categoryId);  
+            
+            return $this->render('film/index.html.twig', [
+            'films' => $films,
+            'q' => $q,  
+            'anneeMin' => $min,                  //renvoyé au template pour réafficher la valeur dans le champ 
+            'anneeMax' => $max,                  //renvoyé au template pour À
+            'categoryId' => $categoryId,
+            'categories' => $categoryRepository->findBy([], ['name' => 'ASC'] )  //la liste, triée A->Z             
         ]);
     }
 
