@@ -63,7 +63,7 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds): array
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
@@ -85,6 +85,10 @@ class FilmRepository extends ServiceEntityRepository
         if($categoryId > 0 ) {                          //une categorie est choisie (0 = toutes)
             $qb->andWhere('f.category = :cat')          //filtre : seulement les films cette catégorie 
             ->setParameter('cat', $categoryId);         // :cat <- l'id choisi 
+        }
+        if(count($categoryIds) > 0) {                    // au moins une case cochée
+            $qb->andWhere('f.category IN (:cats)')        // la catégorie fait partie de la liste  
+            ->setParameter('cats', $categoryIds);          // :cats ← [33, 32]  
         }
 
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    

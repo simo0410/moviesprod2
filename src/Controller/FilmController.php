@@ -35,8 +35,11 @@ final class FilmController extends AbstractController
             $min = (int) $request->query->getString('annee_min'); 
             $max = (int) $request->query->getString('annee_max');
             $categoryId = (int) $request->query->getString('category');
+            // all() renvoie un TABLEAU (vide si aucune case cochée)
+            // array_map('intval', …) transforme chaque valeur en nombre : ['33', '32'] → [33, 32]
+            $categoryIds = array_map('intval', $request->query->all('categories'));
 
-            $films = $filmRepository->search($q, $min, $max, $categoryId);  
+            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds);  
             
             return $this->render('film/index.html.twig', [
             'films' => $films,
@@ -44,7 +47,8 @@ final class FilmController extends AbstractController
             'anneeMin' => $min,                  //renvoyé au template pour réafficher la valeur dans le champ 
             'anneeMax' => $max,                  //renvoyé au template pour À
             'categoryId' => $categoryId,
-            'categories' => $categoryRepository->findBy([], ['name' => 'ASC'] )  //la liste, triée A->Z             
+            'categories' => $categoryRepository->findBy([], ['name' => 'ASC']), //la liste, triée A->Z   
+            'categoryIds' => $categoryIds,          
         ]);
     }
 

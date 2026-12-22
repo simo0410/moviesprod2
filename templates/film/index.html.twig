@@ -15,16 +15,36 @@
             <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un titre...">
             <input type="number" name="annee_min" value="{{ anneeMin ?: '' }}" placeholder="De (année)">
             <input type="number" name="annee_max" value="{{ anneeMax ?: '' }}" placeholder="À (année)">
-            <select name="category">
+
+            {#  version liste déroulante  #}
+            {# <select name="category">
                 <option value="0">Toutes les catégories</option>
                 {% for category in categories %}
                     <option value="{{ category.id }}" {{ category.id == categoryId ? 'selected' }}>
                         {{ category.name }}
                     </option>
                 {% endfor %}
-            </select>
+            </select> #}
+
+            {# version checkbox #}
+            <fieldset class="filter-categories">
+                <legend>catégories</legend>
+                {% for category in categories %}
+                    <span class="filter-option">
+                        <input
+                            type="checkbox"
+                            id="cat_{{ category.id }}"
+                            name="categories[]"
+                            value="{{ category.id }}"
+                            {{ category.id in categoryIds ? 'checked' }}
+                        >
+                        <label for="cat_{{ category.id }}">{{ category.name }}</label>   
+                    </span>     
+                {% endfor %}
+            </fieldset>
+
             <button type="submit">Rechercher</button>
-            
+
             {% if q or anneeMin or anneeMax or categoryId %}
                 <a href="{{ path('app_film_index') }}">Effacer</a> {# retour à tous les films #}
             {% endif %}  
