@@ -63,12 +63,12 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor): array
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
         $qb = $this->createQueryBuilder('f')
-        ->leftJoin('f.director', 'd')               // d = le réalisateur ; leftJoin garde les films SANS réalisateur
+        ->leftJoin('f.director', 'd')                 // d = le réalisateur ; leftJoin garde les films SANS réalisateur             
         ->orderBy('f.titre', 'ASC');
 
         if ($q !== '') {                              //un titre est tapé
@@ -93,13 +93,20 @@ class FilmRepository extends ServiceEntityRepository
         }
 
         if($director !== '') {                              // un nom ou prénom de réalisateur est tapé
-            $qb->andWhere('d.lastname LIKE :dir OR d.firstname LIKE :dir')
+            $qb->andWhere("CONCAT(d.firstname, ' ', d.lastname) LIKE :dir OR CONCAT(d.lastname, ' ', d.firstname) LIKE :dir")     //même si on inverse nom prenom ça s'affiche toujours 
                 ->setParameter('dir', '%' . $director . '%');
         }
         if($sansRealisateur) {                              // la case « Réalisateur inconnu » est cochée
             $qb->andWhere('f.director IS NULL');              // pas de paramètre : rien à remplacer
         }
 
+        if($actor !== ''){                                     // un nom ou prénom d'acteur est tapé                       
+            $qb->join('f.actors', 'a')                        // a = un acteur du film ; jointure seulement si on filtre dessus
+            ->andWhere("CONCAT(a.firstname, ' ', a.lastname) LIKE :act OR CONCAT(a.lastname, ' ', a.firstname) LIKE :act")                //même si on inverse nom prenom ça s'affiche toujours 
+            ->setParameter('act', '%' . $actor . '%')
+            ->distinct();                        
+        }
+                                                         // un film n'apparaît qu'une fois
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    
     }
 
