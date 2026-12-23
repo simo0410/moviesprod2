@@ -107,13 +107,21 @@ class FilmRepository extends ServiceEntityRepository
             ->distinct();                                        //pour éviter les doublons relation ManyToMany
         }
 
-        if($reviews === 'avec') {                              // au moins une critique
+        /* if($reviews === 'avec') {                              // au moins une critique
             $qb->join('f.reviews', 'r')                        // join strict : les films sans review disparaissent
             ->distinct();                                      // un film avec 2 reviews n'apparaît qu'une fois
         }elseif($reviews === 'sans'){                          // aucune critique
             $qb->leftJoin('f.reviews', 'r')                    // leftJoin : garde tous les films
             ->andWhere('r.id IS NULL');                         // ne garde que ceux où il n'y a pas de review 
+        } */
+
+       /*  version courte reviews */
+        if($reviews === 'avec') {
+            $qb->andWhere('f.reviews IS NOT EMPTY');     // au moins une critique, sans jointure
+        }elseif($reviews === 'sans'){
+            $qb->andWhere('f.reviews IS EMPTY');        // aucune critique
         }
+
                                                          
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    
     }
