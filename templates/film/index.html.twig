@@ -11,11 +11,20 @@
 
         {# Formulaire en GET: le texte part dans l'URL (/film?q=blade)
            GET = on lit des données ; POST = on modifie (ajout, suppression) #}
-        <form method="get" action="{{ path('app_film_index') }}">
+        <form method="get" action="{{ path('app_film_index') }}" class="search-form">
+           
             <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un titre...">
+
             <input type="number" name="annee_min" value="{{ anneeMin ?: '' }}" placeholder="De (année)">
             <input type="number" name="annee_max" value="{{ anneeMax ?: '' }}" placeholder="À (année)">
 
+            <input type="search" name="director" value="{{ director }}" placeholder="Réalisateur">
+            
+            <span class="filter-option">
+                <input type="checkbox" id="sans_realisateur" name="sans_realisateur" value="1" {{ sansReal ? 'checked' }}>
+                <label for="sans_realisateur">Réalisateur inconnu</label>
+            </span>
+            
             {#  version liste déroulante  #}
             {# <select name="category">
                 <option value="0">Toutes les catégories</option>
@@ -28,7 +37,7 @@
 
             {# version checkbox #}
             <fieldset class="filter-categories">
-                <legend>catégories</legend>
+                <legend>Catégories</legend>
                 {% for category in categories %}
                     <span class="filter-option">
                         <input

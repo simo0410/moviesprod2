@@ -63,11 +63,12 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur): array
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
         $qb = $this->createQueryBuilder('f')
+        ->leftJoin('f.director', 'd')               // d = le réalisateur ; leftJoin garde les films SANS réalisateur
         ->orderBy('f.titre', 'ASC');
 
         if ($q !== '') {                              //un titre est tapé
@@ -83,12 +84,20 @@ class FilmRepository extends ServiceEntityRepository
             ->setParameter('max', $max);
         }
         if($categoryId > 0 ) {                          //une categorie est choisie (0 = toutes)
-            $qb->andWhere('f.category = :cat')          //filtre : seulement les films cette catégorie 
+            $qb->andWhere('f.category = :cat')          //filtre : seulement les films cette catégorie, avec un singulier($categoryId ), on fait = 
             ->setParameter('cat', $categoryId);         // :cat <- l'id choisi 
         }
         if(count($categoryIds) > 0) {                    // au moins une case cochée
-            $qb->andWhere('f.category IN (:cats)')        // la catégorie fait partie de la liste  
+            $qb->andWhere('f.category IN (:cats)')        // la catégorie fait partie de la liste; avec un pluriel(categoryIds), on fait IN, une boucle ou count()  
             ->setParameter('cats', $categoryIds);          // :cats ← [33, 32]  
+        }
+
+        if($director !== '') {                              // un nom ou prénom de réalisateur est tapé
+            $qb->andWhere('d.lastname LIKE :dir OR d.firstname LIKE :dir')
+                ->setParameter('dir', '%' . $director . '%');
+        }
+        if($sansRealisateur) {                              // la case « Réalisateur inconnu » est cochée
+            $qb->andWhere('f.director IS NULL');              // pas de paramètre : rien à remplacer
         }
 
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    

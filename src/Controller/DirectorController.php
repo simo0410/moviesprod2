@@ -18,6 +18,7 @@ final class DirectorController extends AbstractController
     #[Route(name: 'app_director_index', methods: ['GET'])]
     public function index(DirectorRepository $directorRepository): Response
     {
+    
         return $this->render('director/index.html.twig', [
             'directors' => $directorRepository->findAll(),
         ]);

@@ -38,8 +38,10 @@ final class FilmController extends AbstractController
             // all() renvoie un TABLEAU (vide si aucune case cochée)
             // array_map('intval', …) transforme chaque valeur en nombre : ['33', '32'] → [33, 32]
             $categoryIds = array_map('intval', $request->query->all('categories'));
+            $director = trim($request->query->getString('director'));
+            $sansReal = $request->query->getBoolean('sans_realisateur');  // case non cochée -> false
 
-            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds);  
+            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds, $director, $sansReal);  
             
             return $this->render('film/index.html.twig', [
             'films' => $films,
@@ -48,8 +50,11 @@ final class FilmController extends AbstractController
             'anneeMax' => $max,                  //renvoyé au template pour À
             'categoryId' => $categoryId,
             'categories' => $categoryRepository->findBy([], ['name' => 'ASC']), //la liste, triée A->Z   
-            'categoryIds' => $categoryIds,          
+            'categoryIds' => $categoryIds, 
+            'director' => $director,    
+            'sansReal' => $sansReal,     
         ]);
+
     }
 
     //Méthode show
