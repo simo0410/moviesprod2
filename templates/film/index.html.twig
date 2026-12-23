@@ -52,6 +52,7 @@
                     </span>     
                 {% endfor %}
             </fieldset>
+
             <span class="filter-option">
                 <label for="reviews">Critiques</label>
                 <select id="reviews" name="reviews">
@@ -60,6 +61,16 @@
                     <option value="sans" {{ reviews == 'sans' ? 'selected' }}>sans critiques</option>
                 </select>
             </span>
+
+            <span class="filter-option">
+                <label for="sort">Trier par</label>
+                <select name="sort" id="sort">
+                    <option value="">Titre A->Z</option>
+                    <option value="annee_desc" {{ sort == 'annee_desc' ? 'selected' }}>Plus récents</option>
+                    <option value="annee_asc" {{ sort == 'annee_asc' ? 'selected' }}>Plus anciens</option>
+                </select>
+            </span>
+
 
             <button type="submit">Rechercher</button>
 

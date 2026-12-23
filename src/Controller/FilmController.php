@@ -42,8 +42,9 @@ final class FilmController extends AbstractController
             $sansReal = $request->query->getBoolean('sans_realisateur');  // case non cochée -> false
             $actor = trim($request->query->getString('actor'));
             $reviews = $request->query->getString('reviews');
+            $sort = $request->query->getString('sort');
 
-            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds, $director, $sansReal, $actor, $reviews);  
+            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds, $director, $sansReal, $actor, $reviews, $sort);  
             
             return $this->render('film/index.html.twig', [
             'films' => $films,
@@ -57,6 +58,7 @@ final class FilmController extends AbstractController
             'sansReal' => $sansReal,     
             'actor' => $actor,
             'reviews' => $reviews,
+            'sort' => $sort,
         ]);
 
     }

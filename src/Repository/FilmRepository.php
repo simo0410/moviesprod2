@@ -63,13 +63,13 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor, string $reviews): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor, string $reviews, string $sort): array
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
         $qb = $this->createQueryBuilder('f')
         ->leftJoin('f.director', 'd')                 // d = le réalisateur ; leftJoin garde les films SANS réalisateur             
-        ->orderBy('f.titre', 'ASC');
+        /* ->orderBy('f.titre', 'ASC') */;
 
         if ($q !== '') {                              //un titre est tapé
             $qb->andWhere('f.titre LIKE :q')
@@ -122,7 +122,15 @@ class FilmRepository extends ServiceEntityRepository
             $qb->andWhere('f.reviews IS EMPTY');        // aucune critique
         }
 
-                                                         
+        if($sort === 'annee_desc'){                     // plus récents d'abord
+            $qb->orderBy('f.annee', 'DESC')
+            ->addOrderBy('f.titre', 'ASC');             // même année → par titre
+        }elseif($sort === 'annee_asc'){                  // plus anciens d'abord
+            $qb->orderBy('f.annee', 'ASC')
+            ->addOrderBy('f.titre', 'ASC');
+        }else{                                            // '' ou valeur inconnue → tri par défaut
+            $qb->orderBy('f.titre', 'ASC');
+        }                                                     
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    
     }
 
