@@ -52,6 +52,14 @@
                     </span>     
                 {% endfor %}
             </fieldset>
+            <span class="filter-option">
+                <label for="reviews">Critiques</label>
+                <select id="reviews" name="reviews">
+                    <option value="">Toutes</option>
+                    <option value="avec" {{ reviews == 'avec' ? 'selected' }}>Avec critiques</option>
+                    <option value="sans" {{ reviews == 'sans' ? 'selected' }}>sans critiques</option>
+                </select>
+            </span>
 
             <button type="submit">Rechercher</button>
 

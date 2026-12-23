@@ -63,7 +63,7 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor, string $reviews): array
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
@@ -102,11 +102,19 @@ class FilmRepository extends ServiceEntityRepository
 
         if($actor !== ''){                                     // un nom ou prénom d'acteur est tapé                       
             $qb->join('f.actors', 'a')                        // a = un acteur du film ; jointure seulement si on filtre dessus
-            ->andWhere("CONCAT(a.firstname, ' ', a.lastname) LIKE :act OR CONCAT(a.lastname, ' ', a.firstname) LIKE :act")                //même si on inverse nom prenom ça s'affiche toujours 
+            ->andWhere("CONCAT(a.firstname, ' ', a.lastname) LIKE :act OR CONCAT(a.lastname, ' ', a.firstname) LIKE :act")                // CONCAT=>recherche le nom complet ; même si on inverse nom prenom ça s'affiche toujours 
             ->setParameter('act', '%' . $actor . '%')
-            ->distinct();                        
+            ->distinct();                                        //pour éviter les doublons relation ManyToMany
         }
-                                                         // un film n'apparaît qu'une fois
+
+        if($reviews === 'avec') {                              // au moins une critique
+            $qb->join('f.reviews', 'r')                        // join strict : les films sans review disparaissent
+            ->distinct();                                      // un film avec 2 reviews n'apparaît qu'une fois
+        }elseif($reviews === 'sans'){                          // aucune critique
+            $qb->leftJoin('f.reviews', 'r')                    // leftJoin : garde tous les films
+            ->andWhere('r.id IS NULL');                         // ne garde que ceux où il n'y a pas de review 
+        }
+                                                         
         return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    
     }
 
