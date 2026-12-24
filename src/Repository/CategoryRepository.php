@@ -16,6 +16,24 @@ class CategoryRepository extends ServiceEntityRepository
         parent::__construct($registry, Category::class);
     }
 
+    /**
+     * Toutes les catégories, avec leur nombre de films
+     */
+    public function findAllWithFilmCount(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('c.id AS id, c.name AS name, COUNT(f.id) AS nbFilms')     // on choisit les colonnes
+            ->leftJoin('c.films', 'f')                                         // leftJoin : garde les catégories sans film, si on met join ils disparaissent
+            ->groupBy('c.id, c.name')                                          // une ligne par catégorie
+            ->orderBy('c.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }    
+
+
+
+
+
 //    /**
 //     * @return Category[] Returns an array of Category objects
 //     */
