@@ -70,10 +70,13 @@ final class FilmController extends AbstractController
 
      //méthode classement 
     #[Route('/classement', name: 'app_film_classement', methods: ['GET'])]
-    public function classement(FilmRepository $filmRepository): Response
+    public function classement(Request $request, FilmRepository $filmRepository): Response
     {
+        $noteMin = (int) $request->query->getString('note_min');
+
         return $this->render('film/classement.html.twig', [
-            'films' => $filmRepository->findWithAverageRating(),
+            'films' => $filmRepository->findWithAverageRating($noteMin),
+            'noteMin' => $noteMin,
         ]);
     }
 

@@ -143,15 +143,22 @@ class FilmRepository extends ServiceEntityRepository
         /* return $qb->getQuery()->getResult(); */            // aucun champ rempli -> tous les films    
     }
 
-    public function findWithAverageRating(): array
+    public function findWithAverageRating(int $noteMin = 0): array                     // = 0 → facultatif : l'ancien appel marche toujours
     {
-        return $this->createQueryBuilder('f')
+        /* return $this->createQueryBuilder('f') */
+        $qb = $this->createQueryBuilder('f')
             ->select('f.id AS id, f.titre AS titre, COUNT(r.id) AS nbReviews, AVG(r.rating) AS moyenne, SUM(r.rating) AS total')
             ->leftJoin('f.reviews', 'r')     // garde les films sans critique
             ->groupBy('f.id, f.titre')        // une ligne par film
-            ->orderBy('moyenne', 'DESC')        // on peut trier sur un alias du select
-            ->getQuery()
-            ->getResult();
+            ->orderBy('moyenne', 'DESC');        // on peut trier sur un alias du select
+            /* ->getQuery()
+            ->getResult(); */
+        if($noteMin > 0) {                                        // une note minimale est choisie
+            $qb->having('AVG(r.rating) >= :noteMin')              // filtre sur le calcul, APRÈS groupBy
+            ->setParameter('noteMin', $noteMin);
+        }  
+        
+        return $qb->getQuery()->getResult();
     }
 
 

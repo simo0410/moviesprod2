@@ -7,6 +7,15 @@
         <header>
             <h2>Classement</h2>
         </header>
+        <form method="get" action="{{ path('app_film_classement') }}">
+            <select name="note_min">
+                <option value="0">Toutes</option>
+                <option value="3" {{ noteMin == 3 ? 'selected' }}>3 et plus</option>
+                <option value="4" {{ noteMin == 4 ? 'selected' }}>4 et plus</option>
+            </select>
+
+            <button type="submit">Filtrer</button>
+        </form>
         <table class="data-table">
             <thead>
                 <tr>
