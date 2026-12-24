@@ -118,6 +118,21 @@
             {% endfor %}
         </div>
 
+        {% if nbPages > 1 %}
+            <nav class="pagination">
+                {% if page > 1 %}
+                    <a href="{{ path('app_film_index', app.request.query.all|merge({page: page - 1 })) }}">← Précédente</a>
+                {% endif %}
+                
+                <span>page {{ page }} / {{ nbPages }}</span>
+
+                {% if page < nbPages %}
+                    <a href="{{ path('app_film_index', app.request.query.all|merge({page: page + 1})) }}">Suivante →</a>
+                {% endif %}  
+            </nav>
+        {% endif %}
+        
+
         {% if app.user %}
             <a href="{{ path('app_film_new') }}">Ajouter un film</a>
         {% endif %}

@@ -43,8 +43,11 @@ final class FilmController extends AbstractController
             $actor = trim($request->query->getString('actor'));
             $reviews = $request->query->getString('reviews');
             $sort = $request->query->getString('sort');
+            $page = max(1, (int) $request->query->getString('page'));    // ?page=2 → 2 ; vide, 0 ou négatif → 1
 
-            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds, $director, $sansReal, $actor, $reviews, $sort);  
+            $films = $filmRepository->search($q, $min, $max, $categoryId, $categoryIds, $director, $sansReal, $actor, $reviews, $sort, $page); 
+            
+            $nbPages = (int) ceil(count($films) / FilmRepository::PAR_PAGE);      // count = le TOTAL trouvé arrondi vers le haut
             
             return $this->render('film/index.html.twig', [
             'films' => $films,
@@ -59,6 +62,8 @@ final class FilmController extends AbstractController
             'actor' => $actor,
             'reviews' => $reviews,
             'sort' => $sort,
+            'page' => $page,
+            'nbPages' => $nbPages,
         ]);
 
     }

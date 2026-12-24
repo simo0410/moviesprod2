@@ -5,12 +5,15 @@ namespace App\Repository;
 use App\Entity\Film;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 
 /**
  * @extends ServiceEntityRepository<Film>
  */
 class FilmRepository extends ServiceEntityRepository
 {
+    public const PAR_PAGE = 4;                          // nombre de films par page, à un seul endroit
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Film::class);
@@ -63,7 +66,7 @@ class FilmRepository extends ServiceEntityRepository
      * Recherche combinée : chaque filtre est Facultatif
      * on ajoute une condition seulement si le champ est rempli
      */
-    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor, string $reviews, string $sort): array
+    public function search(string $q, int $min, int $max, int $categoryId, array $categoryIds, string $director, bool $sansRealisateur, string $actor, string $reviews, string $sort, int $page): Paginator
     {
 
         //on met le QueryBuilder dans une variable, pour pouvoir y ajouter des conditions
@@ -130,8 +133,14 @@ class FilmRepository extends ServiceEntityRepository
             ->addOrderBy('f.titre', 'ASC');
         }else{                                            // '' ou valeur inconnue → tri par défaut
             $qb->orderBy('f.titre', 'ASC');
-        }                                                     
-        return $qb->getQuery()->getResult();            // aucun champ rempli -> tous les films    
+        } 
+        
+        $qb->setFirstResult(($page - 1) * self::PAR_PAGE)              // combien de films sauter
+            ->setMaxResults(self::PAR_PAGE);                           // combien en prendre
+        
+        return new Paginator($qb->getQuery());                         // les films de la page + le total
+       
+        /* return $qb->getQuery()->getResult(); */            // aucun champ rempli -> tous les films    
     }
 
 
