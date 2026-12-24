@@ -146,7 +146,7 @@ class FilmRepository extends ServiceEntityRepository
     public function findWithAverageRating(): array
     {
         return $this->createQueryBuilder('f')
-            ->select('f.id AS id, f.titre AS titre, COUNT(r.id) AS nbReviews, AVG(r.rating) AS moyenne')
+            ->select('f.id AS id, f.titre AS titre, COUNT(r.id) AS nbReviews, AVG(r.rating) AS moyenne, SUM(r.rating) AS total')
             ->leftJoin('f.reviews', 'r')     // garde les films sans critique
             ->groupBy('f.id, f.titre')        // une ligne par film
             ->orderBy('moyenne', 'DESC')        // on peut trier sur un alias du select
