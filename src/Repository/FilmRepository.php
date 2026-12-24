@@ -143,6 +143,17 @@ class FilmRepository extends ServiceEntityRepository
         /* return $qb->getQuery()->getResult(); */            // aucun champ rempli -> tous les films    
     }
 
+    public function findWithAverageRating(): array
+    {
+        return $this->createQueryBuilder('f')
+            ->select('f.id AS id, f.titre AS titre, COUNT(r.id) AS nbReviews, AVG(r.rating) AS moyenne')
+            ->leftJoin('f.reviews', 'r')     // garde les films sans critique
+            ->groupBy('f.id, f.titre')        // une ligne par film
+            ->orderBy('moyenne', 'DESC')        // on peut trier sur un alias du select
+            ->getQuery()
+            ->getResult();
+    }
+
 
 
 //    /**

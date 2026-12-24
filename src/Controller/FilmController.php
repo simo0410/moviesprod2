@@ -68,6 +68,15 @@ final class FilmController extends AbstractController
 
     }
 
+     //méthode classement 
+    #[Route('/classement', name: 'app_film_classement', methods: ['GET'])]
+    public function classement(FilmRepository $filmRepository): Response
+    {
+        return $this->render('film/classement.html.twig', [
+            'films' => $filmRepository->findWithAverageRating(),
+        ]);
+    }
+
     //Méthode show
     #[Route('/{id}', name: 'app_film_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Film $film): Response
@@ -150,4 +159,5 @@ final class FilmController extends AbstractController
         }
         return $this->redirectToRoute('app_film_index');
     }
+
 }

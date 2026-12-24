@@ -28,7 +28,9 @@ class CategoryRepository extends ServiceEntityRepository
             ->orderBy('c.name', 'ASC')
             ->getQuery()
             ->getResult();
-    }    
+    } 
+    
+   
 
 
 

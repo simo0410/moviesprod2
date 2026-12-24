@@ -1,0 +1,33 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Classement{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>Classement</h2>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Films</th>
+                    <th>Critiques</th>
+                    <th>Note moyenne</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for film in films %}
+                    <tr>
+                        <td><a href="{{ path('app_film_show', {id: film.id}) }}">{{ film.titre }}</a></td>
+                        <td>{{ film.nbReviews }}</td>
+                        <td>{{ film.moyenne is not null ? film.moyenne|number_format(1, ',') : '-' }}</td>
+                    </tr>
+                    
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </article>
+{% endblock %}
