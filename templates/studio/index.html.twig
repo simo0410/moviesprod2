@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Studio index{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Studio index</h3>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>CreationYear</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for studio in studios %}
+                    <tr>
+                        <td>{{ studio.id }}</td>
+                        <td>{{ studio.name }}</td>
+                        <td>{{ studio.country }}</td>
+                        <td>{{ studio.creationYear }}</td>
+                        <td>
+                            <a href="{{ path('app_studio_show', {'id': studio.id}) }}">show</a>
+                            <a href="{{ path('app_studio_edit', {'id': studio.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if app.user %}
+            <a href="{{ path('app_studio_new') }}">Create new</a>
+        {% endif %}
+    </article>
+{% endblock %}

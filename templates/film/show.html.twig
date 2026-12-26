@@ -18,14 +18,26 @@
             </div>
             <div class="film-info">
                 <p><strong>Année :</strong> {{ film.annee }}</p>
-                <p><strong>Catégorie :</strong><a href="{{ path('app_category_index')}}">{{ film.category.name }}</a></p>
+
+                <p><strong>Catégorie :</strong><a href="{{ path('app_category_index') }}">{{ film.category.name }}</a></p>
+
                 <p><strong>Réalisateur :</strong>
+
                     {% if film.director %}
-                        <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #}
-                          
+                        <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a>  {# film.director est un objet soit on utilise film.director.firstname film.director.lastname ou bien to__string dans director.php #} 
                     {% else %}
                         Réalisateur inconnu !
                     {% endif %}
+                </p>
+
+                <p><strong>Studio :</strong>
+
+                    {% if film.studio %}
+                        {{ film.studio.name }}
+                    {% else %}
+                        Studio inconnu !  
+                    {% endif %}
+                
                 </p>
 
                 <p><strong>Description :</strong> 

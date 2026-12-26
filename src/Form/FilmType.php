@@ -6,6 +6,7 @@ use App\Entity\Actor;
 use App\Entity\Category;
 use App\Entity\Director;
 use App\Entity\Film;
+use App\Entity\Studio;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -50,6 +51,14 @@ class FilmType extends AbstractType
                 'multiple' => true,
                 'expanded' => true,
             ])
+            ->add('studio', EntityType::class, [
+                'class' => Studio::class,
+                'label' => 'Studio',
+                'choice_label' => 'name',
+                'placeholder' => '--Choisir un studio--',
+                'required' => false,
+            ])
+
         ;
     }
 

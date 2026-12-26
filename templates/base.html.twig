@@ -38,7 +38,7 @@
 
             <!-- Main -->
             <div id="main">
-                {# Messages flash(addFlash): addichés sur toutes les pages #}
+                {# Messages flash(addFlash): affichés sur toutes les pages #}
                 {% for type, messages in app.flashes %}
                     {% for message in messages %}
                     <div class="flash-{{ type }}">{{ message }}</div>

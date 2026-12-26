@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Studio{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Edit Studio</h3>
+        </header>
+
+        {{ include('studio/_form.html.twig', {'button_label': 'Update'}) }}
+
+        <a href="{{ path('app_studio_index') }}">back to list</a>
+
+        {{ include('studio/_delete_form.html.twig') }}
+    </article>
+{% endblock %}

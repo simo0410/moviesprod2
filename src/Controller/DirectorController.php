@@ -36,7 +36,7 @@ final class DirectorController extends AbstractController
             $entityManager->persist($director);
             $entityManager->flush();
 
-            $this->addFlash('success', 'réalisateur ajouté !');
+            $this->addFlash('success', 'Réalisateur ajouté !');
 
             return $this->redirectToRoute('app_director_index', [], Response::HTTP_SEE_OTHER);
         }
