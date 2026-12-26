@@ -33,7 +33,7 @@
                 <p><strong>Studio :</strong>
 
                     {% if film.studio %}
-                        {{ film.studio.name }}
+                       <a href="{{ path('app_studio_show', {id: film.studio.id}) }}">{{ film.studio.name }}</a> 
                     {% else %}
                         Studio inconnu !  
                     {% endif %}
