@@ -57,6 +57,10 @@ class Film
     #[ORM\ManyToMany(targetEntity: Actor::class, inversedBy: 'films')]
     private Collection $actors;
 
+    #[ORM\ManyToOne(inversedBy: 'films')]
+    #[ORM\JoinColumn(nullable:true, onDelete: 'SET NULL')]
+    private ?Studio $studio = null;
+
     public function __construct()
     {
         $this->reviews = new ArrayCollection();
@@ -190,6 +194,18 @@ class Film
     public function removeActor(Actor $actor): static
     {
         $this->actors->removeElement($actor);
+
+        return $this;
+    }
+
+    public function getStudio(): ?Studio
+    {
+        return $this->studio;
+    }
+
+    public function setStudio(?Studio $studio): static
+    {
+        $this->studio = $studio;
 
         return $this;
     }
