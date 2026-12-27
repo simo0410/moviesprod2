@@ -61,10 +61,17 @@ class Film
     #[ORM\JoinColumn(nullable:true, onDelete: 'SET NULL')]
     private ?Studio $studio = null;
 
+    /**
+     * @var Collection<int, Screening>
+     */
+    #[ORM\OneToMany(targetEntity: Screening::class, mappedBy: 'film')]
+    private Collection $screenings;
+
     public function __construct()
     {
         $this->reviews = new ArrayCollection();
         $this->actors = new ArrayCollection();
+        $this->screenings = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -206,6 +213,36 @@ class Film
     public function setStudio(?Studio $studio): static
     {
         $this->studio = $studio;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Screening>
+     */
+    public function getScreenings(): Collection
+    {
+        return $this->screenings;
+    }
+
+    public function addScreening(Screening $screening): static
+    {
+        if (!$this->screenings->contains($screening)) {
+            $this->screenings->add($screening);
+            $screening->setFilm($this);
+        }
+
+        return $this;
+    }
+
+    public function removeScreening(Screening $screening): static
+    {
+        if ($this->screenings->removeElement($screening)) {
+            // set the owning side to null (unless already changed)
+            if ($screening->getFilm() === $this) {
+                $screening->setFilm(null);
+            }
+        }
 
         return $this;
     }
