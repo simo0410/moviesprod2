@@ -78,6 +78,8 @@
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
 
+     <p><a href="{{ path('app_review_new') }}">Ajouter une critique</a></p>
+
         {% if app.user %}
             {{ include('film/_delete.html.twig') }}  
         {% endif %}

@@ -81,7 +81,7 @@
         {% else %}
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
-                     
+         <a href="{{ path('app_review_new') }}">Ajouter une critique</a>            
         <a href="{{ path('app_film_index') }}">Retour à la liste</a>
     </article>
 {% endblock %}

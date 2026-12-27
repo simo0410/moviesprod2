@@ -19,7 +19,7 @@ final class StudioController extends AbstractController
     public function index(StudioRepository $studioRepository): Response
     {
         return $this->render('studio/index.html.twig', [
-            'studios' => $studioRepository->findAll(),
+            'studios' => $studioRepository->findAllWithFilmCount(),
         ]);
     }
     #[IsGranted('ROLE_USER')]

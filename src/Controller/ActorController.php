@@ -16,10 +16,20 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class ActorController extends AbstractController
 {
     #[Route(name: 'app_actor_index', methods: ['GET'])]
-    public function index(ActorRepository $actorRepository): Response
+    public function index(Request $request, ActorRepository $actorRepository): Response
     {
+        $search = $request->query->get('q');
+
+        if($search) {
+            $movies = $actorRepository->findByMovieTitle($search);
+            $actors = $actorRepository->serachByName($search);
+        }else{
+            $actors = $actorRepository-> findAll();
+        }
         return $this->render('actor/index.html.twig', [
-            'actors' => $actorRepository->findAll(),
+            'actors' => $actors,
+            'search' => $search,
+            'movies' => $movies,
         ]);
     }
     #[IsGranted('ROLE_USER')]

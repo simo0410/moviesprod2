@@ -12,9 +12,10 @@
             <thead>
                 <tr>
                     <th>Id</th>
-                    <th>Name</th>
-                    <th>Country</th>
-                    <th>CreationYear</th>
+                    <th>Nom</th>
+                    <th>Pays</th>
+                    <th>Année de creation</th>
+                    <th>Films</th>
                     <th>actions</th>
                 </tr>
             </thead>
@@ -25,6 +26,8 @@
                         <td>{{ studio.name }}</td>
                         <td>{{ studio.country }}</td>
                         <td>{{ studio.creationYear }}</td>
+                        <td>{{ studio.nbFilms }}</td>
+
                         <td>
                             <a href="{{ path('app_studio_show', {'id': studio.id}) }}">show</a>
                             <a href="{{ path('app_studio_edit', {'id': studio.id}) }}">edit</a>

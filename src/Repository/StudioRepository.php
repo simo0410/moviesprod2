@@ -16,6 +16,22 @@ class StudioRepository extends ServiceEntityRepository
         parent::__construct($registry, Studio::class);
     }
 
+    /**
+     * Tous les studio, avec le nombre de films
+     */
+    public function findAllWithFilmCount(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->select('s.id AS id, s.name AS name, s.country As country, s.creationYear, COUNT(f.id) AS nbFilms')
+            ->leftJoin('s.films', 'f')                                            // leftJoin : les studios sans film restent (0)
+            ->groupBy('s.id, s.name, s.country, s.creationYear')                 // toutes les colonnes non calculées
+            ->orderBy('nbFilms', 'DESC')                                          // A2 : du plus grand nombre au plus petit
+            ->addOrderBy('s.name', 'ASC')                                            // égalité → ordre alphabétique                                   
+            ->getQuery()
+            ->getResult();
+    }
+
+
 //    /**
 //     * @return Studio[] Returns an array of Studio objects
 //     */
