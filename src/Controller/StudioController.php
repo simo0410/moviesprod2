@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Studio;
 use App\Form\StudioType;
+use App\Repository\FilmRepository;
 use App\Repository\StudioRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -46,11 +47,13 @@ final class StudioController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_studio_show', methods: ['GET'])]
-    public function show(Studio $studio): Response
+    public function show(Studio $studio, FilmRepository $filmRepository): Response
     {
         return $this->render('studio/show.html.twig', [
             'studio' => $studio,
-        ]);
+            'films' =>$filmRepository->findBy(['studio' => $studio], ['annee' => 'DESC'])    // 1) les CONDITIONS : propriété => valeur  (WHERE studio_id = …) les films de ce studio
+        ]);                                                                                   // 2) le TRI : propriété => sens, l'année, du plus récent au plus ancien (ORDER BY annee DESC)
+
     }
 
     #[IsGranted('ROLE_USER')]
