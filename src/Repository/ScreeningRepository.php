@@ -27,11 +27,22 @@ class ScreeningRepository extends ServiceEntityRepository
             ->andWhere('s.film = :film')
             ->andWhere('s.startsAt >= :now')
             ->setParameter('film', $film)
-            -> setParameter('now', new \DateTimeImmutable())
+            ->setParameter('now', new \DateTimeImmutable())
             ->orderBy('s.startsAt', 'ASC')    //de la plus proche à la plus lointaine,('DESC')=> la plus lointaine d'abord
             ->getQuery()
             ->getResult()
         ;    
+    }
+
+    public function findUpcoming(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.startsAt >= :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('s.startsAt', 'ASC')    //de la plus proche à la plus lointaine,('DESC')=> la plus lointaine d'abord
+            ->getQuery()
+            ->getResult()
+        ;     
     }
 
 //    /**

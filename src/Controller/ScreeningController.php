@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Film;
 use App\Entity\Screening;
 use App\Form\ScreeningType;
 use App\Repository\ScreeningRepository;
@@ -18,8 +19,10 @@ final class ScreeningController extends AbstractController
     #[Route(name: 'app_screening_index', methods: ['GET'])]
     public function index(ScreeningRepository $screeningRepository): Response
     {
+       
         return $this->render('screening/index.html.twig', [
-            'screenings' => $screeningRepository->findAll(),
+            
+            'screenings' => $screeningRepository->findUpcoming(),
         ]);
     }
 

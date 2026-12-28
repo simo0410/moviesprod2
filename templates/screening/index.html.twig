@@ -5,17 +5,18 @@
 {% block body %}
     <article class="panel">
         <header>
-            <h3>Screening index</h3>
+            <h3>Séances à venir</h3>
         </header>
 
         <table class="data-table">
             <thead>
                 <tr>
                     <th>Id</th>
+                    <th>Film</th>
                     <th>Date</th>
                     <th>Salle</th>
                     <th>Prix</th>
-                    <th>places</th>
+                    <th>Places</th>
                     <th>actions</th>
                 </tr>
             </thead>
@@ -23,7 +24,10 @@
                 {% for screening in screenings %}
                     <tr>
                         <td>{{ screening.id }}</td>
-                        <td>{{ screening.startsAt|date('d-m-Y') }} à {{ screening.startsAt|date('H:i:s') }}</td>
+                        <td>
+                            <a href="{{ path('app_film_show', {'id': screening.film.id}) }}">{{ screening.film.titre }}</a>
+                        </td>
+                        <td>{{ screening.startsAt|date('d/m/Y') }} à {{ screening.startsAt|date('H:i') }}</td>
                         <td>{{ screening.room }}</td>
                         <td>{{ screening.price|number_format(2, ',') }} €</td>
                         <td>
@@ -34,18 +38,24 @@
                             {% endif %}
                         </td>
                         <td>
-                            <a href="{{ path('app_screening_show', {'id': screening.id}) }}">show</a>
-                            <a href="{{ path('app_screening_edit', {'id': screening.id}) }}">edit</a>
+                            <a href="{{ path('app_screening_show', {'id': screening.id}) }}">Voir</a>
+
+                            {% if app.user %}
+                                <a href="{{ path('app_screening_edit', {'id': screening.id}) }}">Modifier</a>
+                            {% endif %}
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="6">no records found</td>
+                        <td colspan="7">Aucune séance à venir</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
 
-        <a href="{{ path('app_screening_new') }}">Create new</a>
+        {% if app.user %}
+            <a href="{{ path('app_screening_new') }}">Ajouter une séance</a>
+        {% endif %}
+
     </article>
 {% endblock %}
