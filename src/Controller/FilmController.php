@@ -50,6 +50,8 @@ final class FilmController extends AbstractController
             
             $nbPages = (int) ceil(count($films) / FilmRepository::PAR_PAGE);      // count = le TOTAL trouvé arrondi vers le haut
             
+            $totals = array_column($filmRepository->findSeatsTotals(), 'total', 'id');
+
             return $this->render('film/index.html.twig', [
             'films' => $films,
             'q' => $q,  
@@ -65,6 +67,7 @@ final class FilmController extends AbstractController
             'sort' => $sort,
             'page' => $page,
             'nbPages' => $nbPages,
+            'totals' => $totals,
         ]);
 
     }

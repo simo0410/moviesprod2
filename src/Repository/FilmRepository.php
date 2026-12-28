@@ -161,6 +161,17 @@ class FilmRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+     public function findSeatsTotals(): array
+    {
+        return $this->createQueryBuilder('f')
+            ->select('f.id AS id, SUM(s.availableSeats) AS total')
+            ->leftJoin('f.screenings', 's')    //les films sans séance restent (total Null)
+            ->groupBy('f.id')
+            ->getQuery()
+            ->getResult()
+        ;    
+    }
+
 
 
 //    /**

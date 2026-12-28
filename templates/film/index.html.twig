@@ -103,6 +103,7 @@
                                 {# <h3>Titre: <a href="{{ path('app_film_show', {id: film.id}) }}">{{ film.titre }}</a></h3> #}
                                 <h3>{{ film.titre }}</h3>
                                 <p>Année: {{ film.annee }}</p>
+                                <p>Places disponibles : {{ totals[film.id] ?? 0 }}</p>  {# un total par film #}
                             </div>
                         </div> 
                     </a>         
@@ -117,6 +118,8 @@
                 </p>
             {% endfor %}
         </div>
+
+        
 
         {% if nbPages > 1 %}
             <nav class="pagination">
