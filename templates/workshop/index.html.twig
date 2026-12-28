@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Workshop index{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Workshop index</h13>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Duration</th>
+                    <th>Places</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for workshop in workshops %}
+                    <tr>
+                        <td>{{ workshop.id }}</td>
+                        <td>{{ workshop.code }}</td>
+                        <td>{{ workshop.title }}</td>
+                        <td>{{ workshop.duration }}</td>
+                        <td>{{ workshop.places }}</td>
+                        <td>
+                            <a href="{{ path('app_workshop_show', {'id': workshop.id}) }}">show</a>
+                            <a href="{{ path('app_workshop_edit', {'id': workshop.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_workshop_new') }}">Create new</a>
+    </article>
+{% endblock %}
+

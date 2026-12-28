@@ -36,7 +36,7 @@ class Workshop
 
     #[ORM\Column]
     #[Assert\NotNull(message: 'Les places sont obligatoires !')]
-    #[Assert\GreaterThanOrEqual(value: -1, message: 'Le nombre de place doit être -1 (illimité) ou plus! !')]
+    #[Assert\GreaterThanOrEqual(value: -1, message: 'Le nombre de places doit être -1 (illimité) ou plus!')]
     private ?int $places = null;
 
     /**
