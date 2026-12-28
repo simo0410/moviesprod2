@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Screening index{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h3>Screening index</h3>
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Date</th>
+                    <th>Salle</th>
+                    <th>Prix</th>
+                    <th>places</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for screening in screenings %}
+                    <tr>
+                        <td>{{ screening.id }}</td>
+                        <td>{{ screening.startsAt|date('d-m-Y') }} à {{ screening.startsAt|date('H:i:s') }}</td>
+                        <td>{{ screening.room }}</td>
+                        <td>{{ screening.price|number_format(2, ',') }} €</td>
+                        <td>
+                            {% if screening.availableSeats == 0 %}
+                                Complet
+                            {% else %}
+                                {{ screening.availableSeats }} places
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_screening_show', {'id': screening.id}) }}">show</a>
+                            <a href="{{ path('app_screening_edit', {'id': screening.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_screening_new') }}">Create new</a>
+    </article>
+{% endblock %}
