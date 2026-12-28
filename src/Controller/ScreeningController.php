@@ -49,8 +49,12 @@ final class ScreeningController extends AbstractController
     #[Route('/{id}', name: 'app_screening_show', methods: ['GET'])]
     public function show(Screening $screening): Response
     {
+        
+
         return $this->render('screening/show.html.twig', [
             'screening' => $screening,
+            
+        
         ]);
     }
 

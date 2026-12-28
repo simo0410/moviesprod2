@@ -33,7 +33,7 @@
                 <p><strong>Studio :</strong>
 
                     {% if film.studio %}
-                       <a href="{{ path('app_studio_show', {id: film.studio.id}) }}">{{ film.studio.name }}</a> 
+                        <a href="{{ path('app_studio_show', {id: film.studio.id}) }}">{{ film.studio.name }}</a> 
                     {% else %}
                         Studio inconnu !  
                     {% endif %}
@@ -67,6 +67,20 @@
             {% endfor %}
         </div>
 
+        <h3><a href="{{ path('app_screening_index') }}">Séances</a></h3>
+        <ul>
+            {% for screening in screenings %}
+                <li>
+                    {{ screening.startsAt|date('d/m/Y') }} à {{ screening.startsAt|date('H:i') }}
+                    - {{ screening.room }}
+                    - {{ screening.price|number_format(2, ',') }} €
+                    - {{ screening.availableSeats == 0 ? 'Complet' : screening.availableSeats ~ ' places' }}
+                </li>
+                {% else %}
+                    <li>Aucune séance prévue</li>
+            {% endfor %}
+        </ul>
+
         <h3>Critiques</h3>
         {% for review in film.reviews %}
             <p>
@@ -78,7 +92,7 @@
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
 
-     <p><a href="{{ path('app_review_new') }}">Ajouter une critique</a></p>
+        <p><a href="{{ path('app_review_new') }}">Ajouter une critique</a></p>
 
         {% if app.user %}
             {{ include('film/_delete.html.twig') }}  

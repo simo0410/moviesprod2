@@ -6,6 +6,7 @@ use App\Entity\Film;
 use App\Form\FilmType;
 use App\Repository\CategoryRepository;
 use App\Repository\FilmRepository;
+use App\Repository\ScreeningRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -82,10 +83,11 @@ final class FilmController extends AbstractController
 
     //Méthode show
     #[Route('/{id}', name: 'app_film_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(Film $film): Response
+    public function show(Film $film, ScreeningRepository $screeningRepository): Response
     {
         return $this->render('film/show.html.twig', [
             'film' => $film,
+            'screenings' => $screeningRepository->findUpcomingByFilm($film),  //le film de la page
         ]);
     }
 
