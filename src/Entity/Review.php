@@ -16,11 +16,6 @@ class Review
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 60, nullable: false)]
-    #[Assert\NotBlank(message: "L'auteur est obligatoire !")]
-    #[Assert\Length(max:60, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères !')]
-    private ?string $author = null;
-
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: "La critique ne peut pas être vide !")]
     #[Assert\Length(min: 10, minMessage: 'La critique doit contenir au moins {{ limit }} caractères !')]
@@ -39,6 +34,10 @@ class Review
     #[Assert\NotNull(message: 'Choisis un film !')]
     private ?Film $film = null;
 
+    #[ORM\ManyToOne(inversedBy: 'reviews')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?User $user = null;
+
      public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
@@ -47,18 +46,6 @@ class Review
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getAuthor(): ?string
-    {
-        return $this->author;
-    }
-
-    public function setAuthor(string $author): static
-    {
-        $this->author = $author;
-
-        return $this;
     }
 
     public function getContent(): ?string
@@ -105,6 +92,18 @@ class Review
     public function setFilm(?Film $film): static
     {
         $this->film = $film;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
 
         return $this;
     }

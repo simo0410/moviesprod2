@@ -84,7 +84,7 @@
         <h3>Critiques</h3>
         {% for review in film.reviews %}
             <p>
-                <strong><a href="{{ path('app_review_show', {id: review.id}) }}">{{ review.author }}</a></strong> - {{ review.rating }}/5
+                <strong><a href="{{ path('app_review_show', {id: review.id}) }}"> {{ review.user }} </a></strong> - {{ review.rating }}/5
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
                 {{ review.content }}
             </p>

@@ -12,7 +12,7 @@
             <thead>
                 <tr>
                     <th>Id</th>
-                    <th>Author</th>
+                    {# <th>Author</th> #}
                     <th>Content</th>
                     <th>Rating</th>
                     <th>CreatedAt</th>
@@ -23,7 +23,7 @@
                 {% for review in reviews %}
                     <tr>
                         <td>{{ review.id }}</td>
-                        <td>{{ review.author }}</td>
+                        {# <td>{{ review.user }}</td> #}
                         <td>{{ review.content }}</td>
                         <td>{{ review.rating }}</td>
                         <td>{{ review.createdAt ? review.createdAt|date('d-m-Y H:i:s') : '' }}</td>

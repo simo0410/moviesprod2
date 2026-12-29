@@ -16,7 +16,7 @@ class ReviewType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('author', null, ['label' => 'Auteur', 'empty_data' => '',])
+            /* ->add('author', null, ['label' => 'Auteur', 'empty_data' => '',]) */
             ->add('content', null, ['label' => 'Critique', 'empty_data' => '',])
             ->add('rating', ChoiceType::class, [
                 'label' => 'Note',

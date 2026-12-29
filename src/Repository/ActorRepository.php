@@ -19,7 +19,7 @@ class ActorRepository extends ServiceEntityRepository
 //    /**
 //     * @return Actor[] Returns an array of Actor objects
 //     */
-   public function serachByName(string $keyword): array
+    public function searchByName(string $keyword): array
     {
         return $this->createQueryBuilder('a')
             ->andWhere('a.lastname LIKE :val OR a.firstname LIKE :val')
@@ -31,17 +31,17 @@ class ActorRepository extends ServiceEntityRepository
         ;
     }
 
-    public function findByMovieTitle(string $movieTitle): array
+    public function findByFilmTitle(string $filmTitre): array
     {
         return $this->createQueryBuilder('a')
-            ->innerjoin('a.movies', 'm')
-            ->andWhere('m.title LIKE :val')
-            ->setParameter('val', '%' . $movieTitle . '%')
-            ->orderBy('m.title', 'ASC')
+            ->innerjoin('a.films', 'f')
+            ->andWhere('f.titre LIKE :val')
+            ->setParameter('val', '%' . $filmTitre . '%')
+            ->orderBy('f.titre', 'ASC')
             ->getQuery()
             ->getResult()
         ;       
-    }
+    } 
 
 //    public function findOneBySomeField($value): ?Actor
 //    {

@@ -12,7 +12,7 @@ class ReviewFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        $data = [
+       /*  $data = [
             [
                 "author" => "Sarah",
                 "content" => "Un chef-d'oeuvre, la fin est incroyable.",
@@ -63,7 +63,7 @@ class ReviewFixtures extends Fixture implements DependentFixtureInterface
             $manager->persist($review);
         }
 
-        $manager->flush();
+        $manager->flush(); */
     }
     public function getDependencies(): array
     {

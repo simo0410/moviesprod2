@@ -72,15 +72,15 @@
         </table>
         <h3>Critiques</h3>
                     
-        {% for review in film.reviews %}
+      {#   {% for review in film.reviews %}
             <p>
-                <strong>{{ review.author }}</strong> - {{ review.rating }}/5
+                  <strong>{{ review.author }}</strong> - {{ review.rating }}/5
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
                 {{ review.content }}
-            </p>
+            </p> 
         {% else %}
             <p>Aucune critique pour ce film !</p>
-        {% endfor %}
+        {% endfor %} #}
          <a href="{{ path('app_review_new') }}">Ajouter une critique</a>            
         <a href="{{ path('app_film_index') }}">Retour à la liste</a>
     </article>
