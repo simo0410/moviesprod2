@@ -5,37 +5,62 @@
 {% block body %}
     <article class="panel">
         <header>
-            <h3>Workshop index</h13>
+            <h3>Workshop index</h3>
         </header>
 
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Id</th>
+                    {# <th>Id</th> #}
                     <th>Code</th>
-                    <th>Title</th>
-                    <th>Duration</th>
-                    <th>Places</th>
-                    <th>actions</th>
+                    <th>Titre</th>
+                    <th>Durée</th>
+                    <th>Places restantes</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
                 {% for workshop in workshops %}
-                    <tr>
-                        <td>{{ workshop.id }}</td>
-                        <td>{{ workshop.code }}</td>
-                        <td>{{ workshop.title }}</td>
-                        <td>{{ workshop.duration }}</td>
-                        <td>{{ workshop.places }}</td>
-                        <td>
-                            <a href="{{ path('app_workshop_show', {'id': workshop.id}) }}">show</a>
-                            <a href="{{ path('app_workshop_edit', {'id': workshop.id}) }}">edit</a>
-                        </td>
-                    </tr>
+
+                    {% set inscrit = workshop.users.contains(app.user) %}
+                    
+                    {% if inscrit or workshop.places == - 1 or workshop.users|length < workshop.places %}
+                        <tr>
+                            {# <td>{{ workshop.id }}</td> #}
+                            <td>{{ workshop.code }}</td>
+                            <td>{{ workshop.title }}</td>
+                            <td>{{ workshop.duration }} jour(s)</td>
+                            <td>
+                                {% if workshop.places == - 1 %}
+                                    illimité
+                                {% else %}
+                                    {{ workshop.places - workshop.users|length }}
+                                {% endif %}  
+                            </td>
+                            <td>
+                                {% if inscrit %}
+                                    <form method="post" action="{{ path('app_workshop_unsubscribe', {id: workshop.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('unsubscribe' ~ workshop.id) }}">
+                                        <button type="submit" class="btn-grey">Se désinscrire</button>
+                                    </form>
+                                {% else %}
+                                    <form method="post" action="{{ path('app_workshop_subscribe', {id: workshop.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('subscribe' ~ workshop.id) }}">
+                                        <button type="submit" class="btn-blue">S'inscrire</button>
+                                    </form>
+                                {% endif %} 
+                            </td>   
+                            <td>
+                                <a href="{{ path('app_workshop_show', {'id': workshop.id}) }}">show</a>
+                                <a href="{{ path('app_workshop_edit', {'id': workshop.id}) }}">edit</a>
+                            </td> 
+                        </tr>
+                    {% endif %}
                 {% else %}
                     <tr>
-                        <td colspan="6">no records found</td>
+                        <td colspan="5">Aucun atelier</td>
                     </tr>
+                    
                 {% endfor %}
             </tbody>
         </table>

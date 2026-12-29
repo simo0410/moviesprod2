@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Entity\Workshop;
 use App\Form\WorkshopType;
 use App\Repository\WorkshopRepository;
@@ -17,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 final class WorkshopController extends AbstractController
 {
-    
+
     #[Route(name: 'app_workshop_index', methods: ['GET'])]
     public function index(WorkshopRepository $workshopRepository): Response
     {
@@ -26,7 +27,7 @@ final class WorkshopController extends AbstractController
         ]);
     }
 
-    
+
     #[Route('/new', name: 'app_workshop_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -47,6 +48,61 @@ final class WorkshopController extends AbstractController
         ]);
     }
 
+    //Méthode subscribe
+    #[Route('/id{id}/subscribe', name: 'app_workshop_subscribe', methods: ['POST'])]
+    public function subscribeToWorkshop(Request $request, Workshop $workshop, EntityManagerInterface $entityManager): Response
+    {
+        //1) le jeton CSRF : la demande vient-elle bien du bouton de notre page ?
+        if (!$this->isCsrfTokenValid('subscribe' . $workshop->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Action refusée !');
+            return $this->redirectToRoute('app_workshop_index');
+        }
+
+        /** @var User $user */
+        $user = $this->getUser();              // l'utilisateur connecté
+
+        // 2) l'atelier est-il complet ? (-1 = illimité, donc jamais complet)
+        $complet = $workshop->getPlaces() !== -1
+            && count($workshop->getUsers()) >= $workshop->getPlaces();
+
+        // 3) les cas d'échec, puis le cas normal
+        if ($user->getWorkshops()->contains($workshop)) {
+            $this->addFlash('danger', 'Vous êtes déjà inscrit à cet atelier.');
+        } elseif ($complet) {
+            $this->addFlash('danger', 'Cet atelier est complet.');
+        } else {
+            $user->addWorkshop($workshop);                 // côté PROPRIÉTAIRE
+            $entityManager->flush();                       // pas de persist : user et atelier existent déjà
+            $this->addFlash('success', 'Inscription à « ' . $workshop->getTitle() . ' » réussie !');
+        }
+
+        return $this->redirectToRoute('app_workshop_index');
+    }
+
+    //Méthode unsubscribe
+    #[Route('/{id}/unsubscribe', name: 'app_workshop_unsubscribe', methods: ['POST'])]
+    public function unsubscribeFromWorkshop(Request $request, Workshop $workshop, EntityManagerInterface $entityManager): Response
+    {
+        if (!$this->isCsrfTokenValid('unsubscribe' . $workshop->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Action refusée.');
+            return $this->redirectToRoute('app_workshop_index');
+        }
+
+        /** @var User $user */
+        $user = $this->getUser();
+
+        if ($user->getWorkshops()->contains($workshop)) {
+            $user->removeWorkshop($workshop);              // supprime la ligne de user_workshop
+            $entityManager->flush();
+            $this->addFlash('success', 'Désinscription de « ' . $workshop->getTitle() . ' » réussie.');
+        } else {
+            $this->addFlash('danger', "Vous n'êtes pas inscrit à cet atelier.");
+        }
+
+        return $this->redirectToRoute('app_workshop_index');
+    }
+
+
     #[Route('/{id}', name: 'app_workshop_show', methods: ['GET'])]
     public function show(Workshop $workshop): Response
     {
@@ -55,7 +111,7 @@ final class WorkshopController extends AbstractController
         ]);
     }
 
-    
+
     #[Route('/{id}/edit', name: 'app_workshop_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Workshop $workshop, EntityManagerInterface $entityManager): Response
     {
@@ -74,11 +130,11 @@ final class WorkshopController extends AbstractController
         ]);
     }
 
-   
+
     #[Route('/{id}', name: 'app_workshop_delete', methods: ['POST'])]
     public function delete(Request $request, Workshop $workshop, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$workshop->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $workshop->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($workshop);
             $entityManager->flush();
         }
