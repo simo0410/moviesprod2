@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+{% block title %}Mes critiques{% endblock %}
+
+{% block body %}
+    <article class="panel">
+        <header>
+            <h2>Mes critiques</h2>
+            </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Film</th>
+                    <th>Note</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                    <tr>
+                        {# review.film.titre contient le titre de ce film par contre review.film contient le titre de ce film  #}
+                        {# Dans la boucle, la seule variable est review. On part donc d'elle, puis on suit la relation vers son film, puis on prend le titre  #}
+                        <td><a href="{{ path('app_film_show', {'id': review.film.id}) }}">{{ review.film.titre }}</a></td>
+                        <td>{{ review.rating }}/5</td>
+                        <td>{{ review.createdAt|date('d/m/Y à H:i') }}</td>
+                        <td>
+                            <a href="{{ path('app_review_edit', {'id': review.id}) }}">Modifier</a>
+                            {{ include('review/_delete_form.html.twig') }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4">Vous n'avez encore écrit aucune critique</td>
+                    </tr>
+                    
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+{% endblock %}

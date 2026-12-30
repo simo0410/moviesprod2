@@ -59,6 +59,19 @@ final class ReviewController extends AbstractController
         ]);
     }
 
+    //Méthode mine: les critiques de l'utilisateur connecté
+    #[IsGranted('ROLE_USER')]
+    #[Route('/mine', name: 'app_review_mine', methods: ['GET'])]
+    public function mine(ReviewRepository $reviewRepository): Response
+    {
+        return $this->render('review/mine.html.twig',[
+        'reviews' => $reviewRepository->findBy(
+            ['user' => $this->getUser()],   //condition: l'auteur = l'utilisateur connecté
+            ['createdAt' => 'DESC']         //tri : la plus récente d'abord
+        ),
+        ]);
+    }
+
     #[Route('/{id}', name: 'app_review_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Review $review): Response
     {
@@ -85,7 +98,7 @@ final class ReviewController extends AbstractController
 
             $this->addFlash('success', 'Critique modifiée !');
 
-            return $this->redirectToRoute('app_review_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_review_mine', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('review/edit.html.twig', [
@@ -109,6 +122,6 @@ final class ReviewController extends AbstractController
             $this->addFlash('success', 'Critique supprimée !');
         }
 
-        return $this->redirectToRoute('app_review_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_review_mine', [], Response::HTTP_SEE_OTHER);
     }
 }
