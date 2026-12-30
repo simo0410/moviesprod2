@@ -76,6 +76,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function __toString(): string    //la méthode que Twig appelle pour afficher username
+    {
+        return $this->username ?? '';   // ?? '' : évite une erreur si username est null
+    }
+
     /**
      * A visual identifier that represents this user.
      *

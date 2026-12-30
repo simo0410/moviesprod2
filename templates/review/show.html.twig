@@ -15,8 +15,8 @@
                     <td>{{ review.id }}</td>
                 </tr>
                  <tr>
-                    <th>User</th>
-                    <td>{{ review.user }}</td>
+                    <th>auteur</th>
+                    <td>{{ review.user ? review.user.username : 'Auteur inconnu' }}</td>
                 </tr> 
                 <tr>
                     <th>Content</th>
@@ -35,11 +35,9 @@
 
         <a href="{{ path('app_review_index') }}">back to list</a>
 
-        {% if app.user %}
+        {% if app.user and review.user == app.user %}
             <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
-        {% endif %}
 
-        {% if app.user %}
             {{ include('review/_delete_form.html.twig') }}
         {% endif %}
         

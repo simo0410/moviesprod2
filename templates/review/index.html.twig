@@ -12,7 +12,7 @@
             <thead>
                 <tr>
                     <th>Id</th>
-                    {# <th>Author</th> #}
+                     <th>Author</th> 
                     <th>Content</th>
                     <th>Rating</th>
                     <th>CreatedAt</th>
@@ -23,13 +23,15 @@
                 {% for review in reviews %}
                     <tr>
                         <td>{{ review.id }}</td>
-                        {# <td>{{ review.user }}</td> #}
+                         <td>{{ review.user ? review.user.username : 'Auteur inconnu' }}</td> 
                         <td>{{ review.content }}</td>
                         <td>{{ review.rating }}</td>
                         <td>{{ review.createdAt ? review.createdAt|date('d-m-Y H:i:s') : '' }}</td>
                         <td>
                             <a href="{{ path('app_review_show', {'id': review.id}) }}">show</a>
-                            <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
+                            {% if app.user and review.user == app.user %}      {# seulement l'auteur peut modifier son avis  #}
+                                <a href="{{ path('app_review_edit', {'id': review.id}) }}">edit</a>
+                            {% endif %}
                         </td>
                     </tr>
                 {% else %}

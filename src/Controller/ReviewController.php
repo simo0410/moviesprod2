@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Controller;
-
+use App\Entity\User;
 use App\Entity\Film;
 use App\Entity\Review;
 use App\Form\ReviewType;
@@ -39,7 +39,12 @@ final class ReviewController extends AbstractController
         $form = $this->createForm(ReviewType::class, $review);
         $form->handleRequest($request);
 
+       
+
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var User $user */
+            $user = $this->getUser();
+            $review->setUser($user);          // l'auteur = l'utilisateur connecté   
             $em->persist($review);
             $em->flush();
 
@@ -66,8 +71,14 @@ final class ReviewController extends AbstractController
     #[Route('/{id}/edit', name: 'app_review_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Review $review, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(ReviewType::class, $review);
+        if ($review->getUser() !== $this->getUser()) {        // 1) le droit en premier, si ce n'est le même auteur => accés refusé
+             throw $this->createAccessDeniedException('Vous ne pouvez modifier que vos propres critiques !');
+        }
+        
+        $form = $this->createForm(ReviewType::class, $review);          // 2) ensuite le formulaire
         $form->handleRequest($request);
+
+        
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
@@ -87,8 +98,12 @@ final class ReviewController extends AbstractController
     #[Route('/{id}', name: 'app_review_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Review $review, EntityManagerInterface $entityManager): Response
     {
+         if ($review->getUser() !== $this->getUser()) {                                                       // le droit d'abord: si ce n'est le même auteur => accés refusé
+             throw $this->createAccessDeniedException('Vous ne pouvez supprimer que vos propres critiques !');    
+        }
+
         if ($this->isCsrfTokenValid('delete'.$review->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($review);
+            $entityManager->remove($review);                                                                     // aprés on supprime
             $entityManager->flush();
 
             $this->addFlash('success', 'Critique supprimée !');

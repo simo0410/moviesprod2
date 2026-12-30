@@ -84,7 +84,8 @@
         <h3>Critiques</h3>
         {% for review in film.reviews %}
             <p>
-                <strong><a href="{{ path('app_review_show', {id: review.id}) }}"> {{ review.user }} </a></strong> - {{ review.rating }}/5
+                {# si __toString n'existe pas dans user.php on appelle la propriété => {{ review.user.username }} au lieu de {{ review.user }} #}
+                <strong><a href="{{ path('app_review_show', {id: review.id}) }}"> {{ review.user ? review.user.username : 'Auteur inconnu' }} </a></strong> - {{ review.rating }}/5
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
                 {{ review.content }}
             </p>
