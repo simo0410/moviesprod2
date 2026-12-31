@@ -17,27 +17,27 @@ class ReviewType extends AbstractType
     {
         $builder
             /* ->add('author', null, ['label' => 'Auteur', 'empty_data' => '',]) */
-            ->add('content', null, ['label' => 'Critique', 'empty_data' => '',])
+            ->add('content', null, ['label' => 'Votre avis', 'empty_data' => '',])
             ->add('rating', ChoiceType::class, [
                 'label' => 'Note',
                 'choices' => [
-                    '1' => 1,
-                    '2' => 2,
-                    '3' => 3,
-                    '4' => 4,
-                    '5' => 5,
+                    '1 ★' => 1,
+                    '2 ★' => 2,
+                    '3 ★' => 3,
+                    '4 ★' => 4,
+                    '5 ★' => 5,
                 ],
-                'expanded' => true,
+                 'expanded' => true, 
             ])
             /* ->add('createdAt', null, [ //pour ne pas afficher une date dans le passé
                 'widget' => 'single_text'
             ]) */
-            ->add('film', EntityType::class, [
+            /* ->add('film', EntityType::class, [
                 'class' => Film::class,
                 'choice_label' => 'titre',
                 'placeholder' => '--Choisir un film--',
                 'label' => 'Film',
-            ])
+            ]) */
         ;
     }
 

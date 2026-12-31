@@ -104,6 +104,14 @@
                                 <h3>{{ film.titre }}</h3>
                                 <p>Année: {{ film.annee }}</p>
                                 <p>Places disponibles : {{ totals[film.id] ?? 0 }}</p>  {# un total par film #}
+                                <p>
+                                    {% if film.getAverageRating is not null %}
+                                        {{ film.getAverageRating|number_format(1, ',') }} / 5
+                                        {% for i in  1..5 %}{{ i <= film.averageRating ? '★' : '☆' }}{% endfor %}                                                            
+                                    {% else %}
+                                        Pas encore noté
+                                    {% endif %}
+                                </p>
                             </div>
                         </div> 
                     </a>         
@@ -124,7 +132,7 @@
         {% if nbPages > 1 %}
             <nav class="pagination">
                 {% if page > 1 %}
-                    <a href="{{ path('app_film_index', app.request.query.all|merge({page: page - 1 })) }}">← Précédente</a>
+                    <a href="{{ path('app_film_index', app.request.query.all|merge({ page: page - 1 })) }}">← Précédente</a>
                 {% endif %}
                 
                 <span>page {{ page }} / {{ nbPages }}</span>

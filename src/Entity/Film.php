@@ -246,4 +246,23 @@ class Film
 
         return $this;
     }
+
+    /**
+     * La moyenne des notes du film, ou nul s'il n'a aucune critique
+     */
+
+    public function getAverageRating(): ?float
+    {
+        if($this->reviews->isEmpty()){
+            return null;
+        }
+
+        $sum = 0;
+        foreach($this->reviews as $review){
+            $sum = $sum + $review->getRating();
+        }
+
+        return round($sum / count($this->reviews),1);
+    }
+
 }

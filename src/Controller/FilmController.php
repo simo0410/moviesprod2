@@ -3,7 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Film;
+use App\Entity\Review;
+use App\Entity\User;
 use App\Form\FilmType;
+use App\Form\ReviewType;
 use App\Repository\CategoryRepository;
 use App\Repository\FilmRepository;
 use App\Repository\ScreeningRepository;
@@ -85,12 +88,41 @@ final class FilmController extends AbstractController
     }
 
     //Méthode show
-    #[Route('/{id}', name: 'app_film_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(Film $film, ScreeningRepository $screeningRepository): Response
+    #[Route('/{id}', name: 'app_film_show', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function show(Request $request, Film $film, ScreeningRepository $screeningRepository, EntityManagerInterface $em): Response
     {
+        //1-une critique vide, déjà reliée au film de la page
+        $review = new Review();
+        $review->setFilm($film);        //avant la validation (Review::$film a NotNull)
+
+        $reviewForm = $this->createForm(ReviewType::class, $review);
+        $reviewForm->handleRequest($request);
+
+        if($reviewForm->isSubmitted()) {
+            //2-la page est publique mais seul un connecté peut envoyer un avis
+            if(!$this->getUser()) {
+                throw $this->createAccessDeniedException('Connectez-vous pour donner votre avis.');
+            }
+
+            if($reviewForm->isValid()) {
+                /** @var User $user */
+                $user = $this->getUser();
+                $review->setUser($user);      //l'auteur = l'utilisateur connecté
+
+                $em->persist($review);
+                $em->flush();
+
+                $this->addFlash('success', 'Merci pour votre avis !');
+                //3-on recharge la page : un F5 ne renverra pas le formulaire une 2e fois
+                return $this->redirectToRoute('app_film_show', ['id' => $film->getId()], Response::HTTP_SEE_OTHER);
+            }
+
+        }
+
         return $this->render('film/show.html.twig', [
             'film' => $film,
             'screenings' => $screeningRepository->findUpcomingByFilm($film),  //le film de la page
+            'reviewForm' => $reviewForm,         //le formulaire pour le template
         ]);
     }
 

@@ -82,10 +82,19 @@
         </ul>
 
         <h3>Critiques</h3>
+        {# la note moyenne #}
+        {% if film.averageRating is not null %}
+            {% for i in 1..5 %}{{ i <= film.averageRating|round ? '★' : '☆'  }}{% endfor %}
+            {{ film.averageRating|number_format(1, ',') }}/5
+        {% else %}
+        Pas encore noté   
+        {% endif %}
+        
         {% for review in film.reviews %}
             <p>
                 {# si __toString n'existe pas dans user.php on appelle la propriété => {{ review.user.username }} au lieu de {{ review.user }} #}
-                <strong><a href="{{ path('app_review_show', {id: review.id}) }}"> {{ review.user ? review.user.username : 'Auteur inconnu' }} </a></strong> - {{ review.rating }}/5
+                <strong><a href="{{ path('app_review_show', {id: review.id}) }}"> {{ review.user ? review.user.username : 'Auteur inconnu' }} </a></strong> {# -  {{ review.rating }}/5 #}
+                - {% for i in 1..5 %}{{ i <= review.rating ? '★' : '☆' }}{% endfor %}
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}<br>
                 {{ review.content }}
             </p>
@@ -93,8 +102,17 @@
             <p>Aucune critique pour ce film !</p>
         {% endfor %}
 
-        <p><a href="{{ path('app_review_new') }}">Ajouter une critique</a></p>
-
+        <h3>Donner mon avis</h3>
+        {% if app.user %}
+            {{ form_start(reviewForm) }}
+               {{ form_row(reviewForm.rating) }}
+               {{ form_row(reviewForm.content) }}
+               <button type="submit">Publier</button>
+            {{ form_end(reviewForm) }}
+            {% else %}
+                <p><a href="{{ path('app_login') }}">Connectez-vous</a> pour donner votre avis</p>    
+        {% endif %}
+        
         {% if app.user %}
             {{ include('film/_delete.html.twig') }}  
         {% endif %}
