@@ -37,7 +37,7 @@
             </select> #}
 
             {# version checkbox #}
-            <fieldset class="filter-categories">
+          {#   <fieldset class="filter-categories">
                 <legend>Catégories</legend>
                 {% for category in categories %}
                     <span class="filter-option">
@@ -51,7 +51,17 @@
                         <label for="cat_{{ category.id }}">{{ category.name }}</label>   
                     </span>     
                 {% endfor %}
-            </fieldset>
+            </fieldset> #}
+
+            <nav class="category-links">
+                <a href="{{ path('app_film_index', app.request.query.all|merge({category: 0, page: 1})) }}"
+                class="{{ categoryId == 0 ? 'active' }}">Toutes</a>
+
+                {% for category in categories %}
+                    <a href="{{ path('app_film_index', app.request.query.all|merge({category: category.id, page: 1})) }}"
+                    class="{{ category.id == categoryId ? 'active' }}">{{ category.name }}</a> 
+                {% endfor %}
+            </nav>
 
             <span class="filter-option">
                 <label for="reviews">Critiques</label>
